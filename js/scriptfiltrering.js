@@ -1,79 +1,107 @@
+// -------------- Javascript til søgning, filtrering og sortering -----------------
+
+// DOM elementer (hentes én gang)
+const searchInput = document.getElementById("search-input");
+const sortSelect = document.getElementById("predefined-search");
+const filterForm = document.getElementById("filter-form");
+const minMinutterInput = document.getElementById("min-minutter"); // SLETTES sammen med min/max-gruppen i HTML
+const maxMinutterInput = document.getElementById("max-minutter"); // SLETTES sammen med min/max-gruppen i HTML
+
+// Hvert spilletid-valg = [fra, til] (begge tal er med)
+// Nøglerne svarer til value på checkboksene i HTML
+const tidsIntervaller = {
+    "15": [0, 15],
+    "30": [16, 30],
+    "45": [31, 45],
+    "60": [46, 60],
+    over60: [61, Infinity],
+};
+
+// Hver sorteringsmulighed = en sammenligningsfunktion
+const sorteringer = {
+    populaere: (a, b) => b.rating - a.rating,
+    "minutter-stigende": (a, b) => a.minutter - b.minutter,
+    "minutter-faldende": (a, b) => b.minutter - a.minutter,
+};
+
+// Henter værdierne fra alle afkrydsede felter med et bestemt name
+function valgteVaerdier(name) {
+    return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(
+        (felt) => felt.value
+    );
+}
+
 function filtrerProdukter() {
-    let filteredProducts = [...products];
+    // 1) Læs alle valg fra brugerfladen
+    const soegetekst = searchInput.value.toLowerCase().trim();
+    const kategorier = valgteVaerdier("category");
+    const tider = valgteVaerdier("minutter");
+    const spillere = valgteVaerdier("player");
+    const minRating =
+        Number(document.querySelector('input[name="rating"]:checked')?.value) || 0;
+    const minMinutter = parseFloat(minMinutterInput.value); // SLETTES (se ovenfor)
+    const maxMinutter = parseFloat(maxMinutterInput.value); // SLETTES (se ovenfor)
 
-    //-------Søgefelt------//
-    const searchText = document.getElementById("search-input").value.toLowerCase().trim();
-    if (searchText) {
-        filteredProducts = filteredProducts.filter(product =>
-            product.title.toLowerCase().includes(searchText) ||
-            product.description.toLowerCase().includes(searchText) ||
-            product.category.toLowerCase().includes(searchText)
-        );
-    }
+    // 2) Filtrer: inden for en gruppe = ELLER, mellem grupper = OG
+    // En tom gruppe (intet afkrydset) betyder "ingen begrænsning"
+    const resultat = products.filter((p) => {
+        const matcherSoeg =
+            !soegetekst ||
+            [p.title, p.description, p.category].some((tekst) =>
+                tekst.toLowerCase().includes(soegetekst)
+            );
 
-    //-------Filtreringspanel------//
-    const categories = Array.from(document.querySelectorAll('input[name="category"]:checked')).map(cb => cb.value);
-    const players = Array.from(document.querySelectorAll('input[name="player"]:checked')).map(cb => cb.value);
-    const minutter = Array.from(document.querySelectorAll('input[name="minutter"]:checked')).map(cb => cb.value);
-    const minMinutter = parseFloat(document.getElementById('min-minutter').value);
-    const maxMinutter = parseFloat(document.getElementById('max-minutter').value);
-    const rating = document.querySelector('input[name="rating"]:checked')?.value || null;
+        const matcherKategori =
+            kategorier.length === 0 || kategorier.includes(p.category);
 
-    // Inden for en gruppe = ELLER, mellem grupper = OG
-    if (categories.length > 0) {
-        filteredProducts = filteredProducts.filter(product =>
-            categories.includes(product.category)
-        );
-    }
+        const matcherTid =
+            tider.length === 0 ||
+            tider.some((valg) => {
+                const [fra, til] = tidsIntervaller[valg];
+                return p.minutter >= fra && p.minutter <= til;
+            });
 
-    if (minutter.length > 0) {
-        filteredProducts = filteredProducts.filter(product =>
-            minutter.some(valg => {
-                if (valg === "15") return product.minutter <= 15;
-                if (valg === "30") return product.minutter === 30;
-                if (valg === "45") return product.minutter === 45;
-                if (valg === "60") return product.minutter === 60;
-                if (valg === "over60") return product.minutter > 60;
-            })
-        );
-    }
-
-    if (players.length > 0) {
         // Spillet vises, hvis BLOT ÉN af dets player-værdier matcher et valgt felt
-        filteredProducts = filteredProducts.filter(product =>
-            product.player.some(p => players.includes(p))
+        const matcherSpillere =
+            spillere.length === 0 || p.player.some((s) => spillere.includes(s));
+
+        const matcherRating = p.rating >= minRating;
+
+        // SLETTES (se ovenfor)
+        const matcherMin = isNaN(minMinutter) || p.minutter >= minMinutter;
+        const matcherMax = isNaN(maxMinutter) || p.minutter <= maxMinutter;
+
+        return (
+            matcherSoeg &&
+            matcherKategori &&
+            matcherTid &&
+            matcherSpillere &&
+            matcherRating &&
+            matcherMin &&
+            matcherMax
         );
+    });
+
+    // 3) Sorter (filter() har lavet en ny liste, så "products" ændres ikke)
+    const sorter = sorteringer[sortSelect.value];
+    if (sorter) {
+        resultat.sort(sorter);
     }
 
-    if (!isNaN(minMinutter)) {
-        filteredProducts = filteredProducts.filter(product => product.minutter >= minMinutter);
-    }
-    if (!isNaN(maxMinutter)) {
-        filteredProducts = filteredProducts.filter(product => product.minutter <= maxMinutter);
-    }
-    if (rating !== null) {
-        filteredProducts = filteredProducts.filter(product => product.rating >= rating);
-    }
-
-    //-------Sortering------//
-    const sorterEfter = document.getElementById("predefined-search").value;
-    if (sorterEfter === "populaere") {
-        filteredProducts.sort((a, b) => b.rating - a.rating);
-    }
-    if (sorterEfter === "minutter-stigende") {
-        filteredProducts.sort((a, b) => a.minutter - b.minutter);
-    }
-    if (sorterEfter === "minutter-faldende") {
-        filteredProducts.sort((a, b) => b.minutter - a.minutter);
-    }
-
-    displayProducts(filteredProducts);
+    // 4) Vis resultatet
+    displayProducts(resultat);
 }
 
 //-------Eventlisteners------//
-document.getElementById("search-input").addEventListener("input", filtrerProdukter);
-document.getElementById("predefined-search").addEventListener("change", filtrerProdukter);
-document.getElementById('apply-filters').addEventListener('click', function () {
+searchInput.addEventListener("input", filtrerProdukter);
+sortSelect.addEventListener("change", filtrerProdukter);
+
+// "Vis Produkter" er en submit-knap i en formular (virker også med Enter-tasten)
+filterForm.addEventListener("submit", (e) => {
+    e.preventDefault(); // forhindrer, at siden genindlæses
     filtrerProdukter();
     closeFilterPanel();
 });
+
+// "Nulstil" rydder felterne. Reset sker FØR felterne er ryddet, derfor setTimeout
+filterForm.addEventListener("reset", () => setTimeout(filtrerProdukter));

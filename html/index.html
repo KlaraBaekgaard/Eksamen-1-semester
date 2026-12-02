@@ -4,184 +4,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="favicon/favicon_terning.svg">
-    <title>Spilhjørnet</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Jomhuria&display=swap" rel="stylesheet">
+    <meta name="description" content="Spilhjørnet: Se spiloversigten og find det rigtige spil efter kategori, spilletid, vurdering og antal spillere.">
+    <link rel="icon" type="image/svg+xml" href="../favicon/favicon_terning.svg">
+    <title>Spilhjørnet – Spiloversigt</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jomhuria&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 
 <body>
     <div class="container">
-        <header>
-            <img src="logo/logo_terning.svg" alt="SpilCafe logo" class="logo">
+        <header class="site-header">
+            <img src="../logo/logo_terning.svg" alt="Spilhjørnet logo" class="logo">
             <h1>SPILOVERSIGT</h1>
-            <img src="ikoner/terninge_design.svg" alt="" class="dice-divider">
+            <img src="../ikoner/terninge_design.svg" alt="" class="dice-divider">
         </header>
 
         <main>
-            <section class="search-container">
-                <input type="search" id="search-input" placeholder="Søg efter spil..." class="search-input">
-                <select id="predefined-search" class="predefined-select">
+            <search class="search-container">
+                <input type="search" id="search-input" placeholder="Søg efter spil..." aria-label="Søg efter spil"
+                    class="search-input">
+                <select id="predefined-search" class="predefined-select" aria-label="Sorter spil">
                     <option value="">Sorter efter</option>
                     <option value="populaere">Mest populære</option>
                     <option value="minutter-stigende">Spilletid: Lav til høj</option>
                     <option value="minutter-faldende">Spilletid: Høj til lav</option>
                 </select>
-                <button type="button" id="filter-toggle" class="filter-button">
-                    <img src="ikoner/filter_knap.svg" alt="">
+                <button type="button" id="filter-toggle" class="filter-button" aria-expanded="false"
+                    aria-controls="filter-panel">
+                    <img src="../ikoner/filter_knap.svg" alt="">
                     <span>Filtrer</span>
                 </button>
-            </section>
+            </search>
 
             <aside id="filter-panel" class="filter-panel" aria-label="Filtrer spil">
-                <div class="filter-header">
+                <header class="filter-header">
                     <h2>Filtrer Produkter</h2>
-                    <button type="button" id="close-filter" class="close-button" aria-label="Luk filtrering">&times;</button>
-                </div>
+                    <button type="button" id="close-filter" class="close-button"
+                        aria-label="Luk filtrering">&times;</button>
+                </header>
 
-                <div class="filter-content">
-                    <fieldset class="filter-group">
-                        <legend class="filter-label">Kategori</legend>
-                        <div class="checkbox-group">
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="category" value="brætspil"> Brætspil
-                            </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="category" value="quizspil"> Quizspil
-                            </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="category" value="kortspil"> Kortspil
-                            </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="category" value="strategispil"> Strategispil
-                            </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="category" value="selskabsspil"> Selskabsspil
-                            </label>
-                        </div>
-                    </fieldset>
+                <form id="filter-form" class="filter-form">
+                    <div class="filter-content">
+                        <fieldset class="filter-group">
+                            <legend class="filter-label">Kategori</legend>
+                            <ul class="option-list">
+                                <li><label class="option-label"><input type="checkbox" name="category" value="brætspil"> Brætspil</label></li>
+                                <li><label class="option-label"><input type="checkbox" name="category" value="quizspil"> Quizspil</label></li>
+                                <li><label class="option-label"><input type="checkbox" name="category" value="kortspil"> Kortspil</label></li>
+                                <li><label class="option-label"><input type="checkbox" name="category" value="strategispil"> Strategispil</label></li>
+                                <li><label class="option-label"><input type="checkbox" name="category" value="selskabsspil"> Selskabsspil</label></li>
+                            </ul>
+                        </fieldset>
 
-                    <fieldset class="filter-group">
-                        <legend class="filter-label">Spilletid</legend>
-                        <div class="checkbox-group">
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="minutter" value="15"> 0-15 min
-                            </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="minutter" value="30"> 30 min
-                            </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="minutter" value="45"> 45 min
-                            </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="minutter" value="60"> 60 min
-                            </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="minutter" value="over60"> Over 60+ min
-                            </label>
-                        </div>
-                    </fieldset>
+                        <!-- Værdierne (15, 30, 45, 60, over60) bruges som nøgler i "tidsIntervaller" i scriptfiltrering.js -->
+                        <fieldset class="filter-group">
+                            <legend class="filter-label">Spilletid</legend>
+                            <ul class="option-list">
+                                <li><label class="option-label"><input type="checkbox" name="minutter" value="15"> 0–15 min</label></li>
+                                <li><label class="option-label"><input type="checkbox" name="minutter" value="30"> 16–30 min</label></li>
+                                <li><label class="option-label"><input type="checkbox" name="minutter" value="45"> 31–45 min</label></li>
+                                <li><label class="option-label"><input type="checkbox" name="minutter" value="60"> 46–60 min</label></li>
+                                <li><label class="option-label"><input type="checkbox" name="minutter" value="over60"> Over 60 min</label></li>
+                            </ul>
+                        </fieldset>
 
-                    <!-- SLETTES (hvis I fjerner den, så fjern også min/max-linjerne i scriptfiltrering.js) -->
-                    <fieldset class="filter-group">
-                        <legend class="filter-label">Spilletid (selvvalgt)</legend>
-                        <div class="minutter-range">
-                            <input type="number" id="min-minutter" placeholder="Minimum antal minutter"
-                                class="minutter-input">
-                            <span class="minutter-separator">-</span>
-                            <input type="number" id="max-minutter" placeholder="Max antal minutter"
-                                class="minutter-input">
-                        </div>
-                    </fieldset>
+                        <!-- SLETTES (hvis I fjerner den, så fjern også min/max-linjerne i scriptfiltrering.js) -->
+                        <fieldset class="filter-group">
+                            <legend class="filter-label">Spilletid (selvvalgt)</legend>
+                            <div class="minutter-range">
+                                <input type="number" id="min-minutter" min="0" placeholder="Minimum antal minutter"
+                                    aria-label="Minimum antal minutter" class="minutter-input">
+                                <span class="minutter-separator">-</span>
+                                <input type="number" id="max-minutter" min="0" placeholder="Max antal minutter"
+                                    aria-label="Maksimum antal minutter" class="minutter-input">
+                            </div>
+                        </fieldset>
 
-                    <fieldset class="filter-group">
-                        <legend class="filter-label">Vurdering</legend>
-                        <div class="rating-group">
-                            <label class="rating-label">
-                                <input type="radio" name="rating" value="5"> ★★★★★
-                            </label>
-                            <label class="rating-label">
-                                <input type="radio" name="rating" value="4"> ★★★★
-                            </label>
-                            <label class="rating-label">
-                                <input type="radio" name="rating" value="3"> ★★★
-                            </label>
-                            <label class="rating-label">
-                                <input type="radio" name="rating" value="2"> ★★
-                            </label>
-                            <label class="rating-label">
-                                <input type="radio" name="rating" value="1"> ★
-                            </label>
-                        </div>
-                    </fieldset>
+                        <fieldset class="filter-group">
+                            <legend class="filter-label">Vurdering (mindst)</legend>
+                            <ul class="option-list">
+                                <li><label class="option-label"><input type="radio" name="rating" value="5" aria-label="Mindst 5 stjerner"> ★★★★★</label></li>
+                                <li><label class="option-label"><input type="radio" name="rating" value="4" aria-label="Mindst 4 stjerner"> ★★★★</label></li>
+                                <li><label class="option-label"><input type="radio" name="rating" value="3" aria-label="Mindst 3 stjerner"> ★★★</label></li>
+                                <li><label class="option-label"><input type="radio" name="rating" value="2" aria-label="Mindst 2 stjerner"> ★★</label></li>
+                                <li><label class="option-label"><input type="radio" name="rating" value="1" aria-label="Mindst 1 stjerne"> ★</label></li>
+                            </ul>
+                        </fieldset>
 
-                    <fieldset class="filter-group">
-                        <legend class="filter-label">Spillere</legend>
-                        <div class="player-group">
-                            <label class="player-label">
-                                <input type="checkbox" name="player" value="to"> 2 spillere
-                            </label>
-                            <label class="player-label">
-                                <input type="checkbox" name="player" value="tre"> 3 spillere
-                            </label>
-                            <label class="player-label">
-                                <input type="checkbox" name="player" value="fire"> 4 spillere
-                            </label>
-                            <label class="player-label">
-                                <input type="checkbox" name="player" value="fem"> 5 spillere
-                            </label>
-                            <label class="player-label">
-                                <input type="checkbox" name="player" value="merefem"> 5+ spillere
-                            </label>
-                        </div>
-                    </fieldset>
-                </div>
+                        <fieldset class="filter-group">
+                            <legend class="filter-label">Spillere</legend>
+                            <ul class="option-list">
+                                <li><label class="option-label"><input type="checkbox" name="player" value="to"> 2 spillere</label></li>
+                                <li><label class="option-label"><input type="checkbox" name="player" value="tre"> 3 spillere</label></li>
+                                <li><label class="option-label"><input type="checkbox" name="player" value="fire"> 4 spillere</label></li>
+                                <li><label class="option-label"><input type="checkbox" name="player" value="fem"> 5 spillere</label></li>
+                                <li><label class="option-label"><input type="checkbox" name="player" value="merefem"> 5+ spillere</label></li>
+                            </ul>
+                        </fieldset>
+                    </div>
 
-                <div class="filter-footer">
-                    <button type="button" id="apply-filters" class="apply-button">Vis Produkter</button>
-                </div>
+                    <footer class="filter-footer">
+                        <button type="reset" class="reset-button">Nulstil</button>
+                        <button type="submit" id="apply-filters" class="apply-button">Vis Produkter</button>
+                    </footer>
+                </form>
             </aside>
 
-            <section id="products-container" class="products-container" aria-label="Spiloversigt">
-            </section>
+            <section id="products-container" class="products-container" aria-label="Spiloversigt"></section>
         </main>
 
-        <img src="ikoner/terninge_design.svg" alt="" class="footer-divider">
+        <img src="../ikoner/terninge_design.svg" alt="" class="footer-divider">
 
-        <footer>
-            <div class="footer-information">
-                <h3>Følg os på</h3>
-                <img src="ikoner/some_knap.svg" alt="Sociale medier" class="footer-icon">
-                <div class="footer-links">
-                    <p>Privatliv</p>
-                    <p>Kontrolrapport: Sønderhøj 30, 8260 Aarhus</p>
-                </div>
-            </div>
-            <p class="copyright"></p>
-            <p>Kontakt os: <a href="mailto:info@spilhjørnet.dk">info@spilhjørnet.dk</a></p>
-            <p>&copy; Spilhjørnet ApS 2026 All rights reserved</p>
+        <footer class="site-footer">
+            <section class="footer-information">
+                <h2>Følg os på</h2>
+                <img src="../ikoner/some_knap.svg" alt="Sociale medier" class="footer-icon">
+                <ul class="footer-links">
+                    <li><a href="#">Privatliv</a></li>
+                    <li>Kontrolrapport: Sønderhøj 30, 8260 Aarhus</li>
+                </ul>
+            </section>
+            <address>Kontakt os: <a href="mailto:info@spilhjørnet.dk">info@spilhjørnet.dk</a></address>
+            <p class="copyright"><small>&copy; Spilhjørnet ApS 2026 All rights reserved</small></p>
         </footer>
     </div>
-    <dialog id="product-dialog">
+
+    <!-- Dialogens indhold (billede, overskrift osv.) udfyldes dynamisk via JavaScript.
+         Derfor er overskriften tom i den statiske HTML, og validatoren kan give en advarsel. -->
+    <dialog id="product-dialog" aria-labelledby="dialog-title">
         <article class="dialog-content">
-            <img id="dialog-image" src="" alt="" class="product-image">
-            <h2 id="dialog-title"></h2> <!-- Dialogboksens overskrift genereres dynamisk via JavaScript. Derfor registrerer HTML-validatoren en advarsel om en tom overskrift i den statiske HTML-fil. -->
+            <img id="dialog-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="product-image">
+            <h2 id="dialog-title">Spilnavn</h2>
             <p id="dialog-description"></p>
-            <div class="product-meta">
-                <span id="dialog-minutter" class="product-minutter"></span>
-                <span id="dialog-category" class="product-category"></span>
-            </div>
+            <ul class="product-meta">
+                <li id="dialog-minutter" class="product-minutter"></li>
+                <li id="dialog-category" class="product-category"></li>
+            </ul>
             <div id="dialog-rating" class="product-rating"></div>
-            <div class="dialog-actions">
-                <button type="button" id="dialog-close" value="cancel">Luk</button>
-            </div>
+            <!-- method="dialog" lukker dialogen automatisk – ingen JavaScript nødvendig -->
+            <form method="dialog" class="dialog-actions">
+                <button id="dialog-close">Luk</button>
+            </form>
         </article>
     </dialog>
-    <div id="overlay" class="overlay"></div>
+    <div id="overlay" class="overlay" aria-hidden="true"></div>
 
-    <script src="data.js"></script>
-    <script src="scriptui.js"></script>
-    <script src="scriptfiltrering.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/scriptui.js"></script>
+    <script src="../js/scriptfiltrering.js"></script>
 </body>
 
 </html>

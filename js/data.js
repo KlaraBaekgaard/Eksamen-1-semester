@@ -1,16 +1,22 @@
 // Nedenstående objektliste udgør løsningens "Grundmængde"
 // Variablen "products" er global - dvs. tilgængelig for hele løsningen.
+//
+// Forklaring af felterne:
+//   minutter : de rigtige antal minutter (bruges til filtrering og sortering)
+//   player   : DE RIGTIGE værdier, som bruges i JavaScript og HTML (value på checkboksene)
+//   spillere : bruges KUN til visningen på kortet (fx "2-8 per.")
+//   image    : stien er skrevet ud fra html-mappen, hvor index.html ligger
 const products = [
     {
         id: 1,
         title: "Partners",
         description: "Et strategisk brætspil, hvor samarbejde og taktik går hånd i hånd. Spil sammen med din makker, få alle dine brikker sikkert i mål, og prøv at læse både modstandernes og makkerens næste træk. Perfekt til spillere, der nyder klassisk strategi med et socialt twist.",
-        minutter: 60, /*Dette er de rigtige antal minutter*/
+        minutter: 60,
         category: "brætspil",
         rating: 4,
-        player: ["fire"], /*Dett er DE RIGTIGE tal, som er den value, der bruges i java-script og html*/
-        spillere: "4 per.", /*Dette er IKKE det rigtige antal af spillere, men bruges til der visuelle*/
-        image: "billeder_spiloversigt/spil_partners.svg"
+        player: ["fire"],
+        spillere: "4 per.",
+        image: "../billeder_spiloversigt/spil_partners.svg"
     },
     {
         id: 2,
@@ -19,10 +25,10 @@ const products = [
         minutter: 45,
         category: "quizspil",
         rating: 4,
-        player: ["to","tre","fire", "fem", "merefem"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere:"2-8 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_bezzerwizzer.svg"
-    }, 
+        player: ["to", "tre", "fire", "fem", "merefem"],
+        spillere: "2-8 per.",
+        image: "../billeder_spiloversigt/spil_bezzerwizzer.svg"
+    },
     {
         id: 3,
         title: "Matador",
@@ -30,9 +36,9 @@ const products = [
         minutter: 90,
         category: "brætspil",
         rating: 4,
-        player: ["to","tre","fire", "fem", "merefem"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere: "2-6 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_matador.svg"
+        player: ["to", "tre", "fire", "fem", "merefem"],
+        spillere: "2-6 per.",
+        image: "../billeder_spiloversigt/spil_matador.svg"
     },
     {
         id: 4,
@@ -41,9 +47,9 @@ const products = [
         minutter: 30,
         category: "brætspil",
         rating: 4,
-        player: ["to","tre","fire", "fem", "merefem"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere: "2-8 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_sequence.svg"
+        player: ["to", "tre", "fire", "fem", "merefem"],
+        spillere: "2-8 per.",
+        image: "../billeder_spiloversigt/spil_sequence.svg"
     },
     {
         id: 5,
@@ -52,9 +58,9 @@ const products = [
         minutter: 45,
         category: "selskabsspil",
         rating: 4,
-        player: ["to","tre","fire", "fem", "merefem"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere: "2-8 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_alias.svg"
+        player: ["to", "tre", "fire", "fem", "merefem"],
+        spillere: "2-8 per.",
+        image: "../billeder_spiloversigt/spil_alias.svg"
     },
     {
         id: 6,
@@ -63,9 +69,9 @@ const products = [
         minutter: 90,
         category: "kortspil",
         rating: 5,
-        player: ["to","tre","fire", "fem", "merefem"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere: "2-8 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_spillekort.svg"
+        player: ["to", "tre", "fire", "fem", "merefem"],
+        spillere: "2-8 per.",
+        image: "../billeder_spiloversigt/spil_spillekort.svg"
     },
     {
         id: 7,
@@ -74,9 +80,9 @@ const products = [
         minutter: 90,
         category: "selskabsspil",
         rating: 5,
-        player: ["to","tre","fire", "fem", "merefem"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere: "2-8 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_terninger.svg"
+        player: ["to", "tre", "fire", "fem", "merefem"],
+        spillere: "2-8 per.",
+        image: "../billeder_spiloversigt/spil_terninger.svg"
     },
     {
         id: 8,
@@ -85,9 +91,9 @@ const products = [
         minutter: 30,
         category: "kortspil",
         rating: 4,
-        player: ["to","tre","fire", "fem", "merefem"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere: "2-8 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_uno.svg"
+        player: ["to", "tre", "fire", "fem", "merefem"],
+        spillere: "2-8 per.",
+        image: "../billeder_spiloversigt/spil_uno.svg"
     },
     {
         id: 9,
@@ -96,59 +102,64 @@ const products = [
         minutter: 15,
         category: "kortspil",
         rating: 3,
-        player: ["to","tre","fire"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere: "2-4 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_ligretto.svg"
-    }, {
+        player: ["to", "tre", "fire"],
+        spillere: "2-4 per.",
+        image: "../billeder_spiloversigt/spil_ligretto.svg"
+    },
+    {
         id: 10,
         title: "Flip 7",
         description: "Flip 7 er et sjovt og nervepirrende kortspil, hvor man trækker kort og forsøger at samle forskellige tal uden at trække det samme tal to gange.",
         minutter: 20,
         category: "kortspil",
         rating: 5,
-        player: ["to","tre","fire", "fem", "merefem"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere: "2-8 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_flip_7.svg"
-    }, {
+        player: ["to", "tre", "fire", "fem", "merefem"],
+        spillere: "2-8 per.",
+        image: "../billeder_spiloversigt/spil_flip_7.svg"
+    },
+    {
         id: 11,
         title: "The mind",
         description: "The Mind er et anderledes og samarbejdsbaseret kortspil, hvor man uden at tale sammen skal lægge sine kort i den rigtige rækkefølge fra lavest til højest.",
         minutter: 20,
         category: "kortspil",
         rating: 5,
-        player: ["to","tre","fire", "fem", "merefem"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere: "2-6 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_the_mind.svg"
-    }, {
+        player: ["to", "tre", "fire", "fem", "merefem"],
+        spillere: "2-6 per.",
+        image: "../billeder_spiloversigt/spil_the_mind.svg"
+    },
+    {
         id: 12,
         title: "Trivial Pursuit",
         description: "Trivial Pursuit er et underholdende quizspil, hvor man tester sin almenviden i forskellige kategorier og samler brikker ved at svare rigtigt på spørgsmål.",
         minutter: 60,
         category: "quizspil",
         rating: 5,
-        player: ["to","tre","fire", "fem", "merefem"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere: "2-6 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_trivial_pursuit.svg"
-    }, {
+        player: ["to", "tre", "fire", "fem", "merefem"],
+        spillere: "2-6 per.",
+        image: "../billeder_spiloversigt/spil_trivial_pursuit.svg"
+    },
+    {
         id: 13,
         title: "Azul",
         description: "Azul er et strategisk brætspil, hvor man samler farverige fliser og placerer dem på sit spillebræt for at skabe flotte mønstre og samle flest point.",
         minutter: 30,
         category: "strategispil",
         rating: 5,
-        player: ["to","tre","fire"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere: "2-4 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_azul.svg"
-    }, {
+        player: ["to", "tre", "fire"],
+        spillere: "2-4 per.",
+        image: "../billeder_spiloversigt/spil_azul.svg"
+    },
+    {
         id: 14,
         title: "Det dårlige selskab",
         description: "Det Dårlige Selskab er et humoristisk selskabsspil, hvor man skal færdiggøre sætninger med sjove, skæve og ofte upassende svar.",
         minutter: 45,
         category: "selskabsspil",
         rating: 5,
-        player: ["tre","fire", "fem", "merefem"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere: "3-6 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_det_daarlige_selskab.svg"
+        player: ["tre", "fire", "fem", "merefem"],
+        spillere: "3-6 per.",
+        image: "../billeder_spiloversigt/spil_det_daarlige_selskab.svg"
     },
     {
         id: 15,
@@ -157,9 +168,9 @@ const products = [
         minutter: 30,
         category: "quizspil",
         rating: 5,
-        player: ["to","tre","fire", "fem", "merefem"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere: "2-8 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_hitster.svg"
+        player: ["to", "tre", "fire", "fem", "merefem"],
+        spillere: "2-8 per.",
+        image: "../billeder_spiloversigt/spil_hitster.svg"
     },
     {
         id: 16,
@@ -168,19 +179,20 @@ const products = [
         minutter: 45,
         category: "selskabsspil",
         rating: 5,
-        player: ["fire", "fem", "merefem"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere: "4-8 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_hint.svg"
-    }, {
+        player: ["fire", "fem", "merefem"],
+        spillere: "4-8 per.",
+        image: "../billeder_spiloversigt/spil_hint.svg"
+    },
+    {
         id: 17,
         title: "Codenames",
         description: "Codenames er et sjovt holdspil, hvor man giver hints med ét ord for at få sit hold til at gætte de rigtige ord på spillepladen uden at ramme modstanderens agenter.",
         minutter: 15,
         category: "selskabsspil",
         rating: 5,
-        player: ["fire", "fem", "merefem"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere: "4-8 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_codenames.svg"
+        player: ["fire", "fem", "merefem"],
+        spillere: "4-8 per.",
+        image: "../billeder_spiloversigt/spil_codenames.svg"
     },
     {
         id: 18,
@@ -189,9 +201,9 @@ const products = [
         minutter: 45,
         category: "selskabsspil",
         rating: 5,
-        player: ["fire", "fem", "merefem"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere: "4-8 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_tegn_og_gaet.svg"
+        player: ["fire", "fem", "merefem"],
+        spillere: "4-8 per.",
+        image: "../billeder_spiloversigt/spil_tegn_og_gaet.svg"
     },
     {
         id: 19,
@@ -200,9 +212,9 @@ const products = [
         minutter: 90,
         category: "strategispil",
         rating: 5,
-        player: ["to", "tre", "fire", "fem", "merefem"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere: "2-6 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_risk.svg"
+        player: ["to", "tre", "fire", "fem", "merefem"],
+        spillere: "2-6 per.",
+        image: "../billeder_spiloversigt/spil_risk.svg"
     },
     {
         id: 20,
@@ -211,9 +223,9 @@ const products = [
         minutter: 60,
         category: "strategispil",
         rating: 5,
-        player: ["tre", "fire"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere: "3-4 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_catan.svg"
+        player: ["tre", "fire"],
+        spillere: "3-4 per.",
+        image: "../billeder_spiloversigt/spil_catan.svg"
     },
     {
         id: 21,
@@ -222,8 +234,8 @@ const products = [
         minutter: 30,
         category: "strategispil",
         rating: 5,
-        player: ["to"], /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        spillere: "2 per.", /*KIG KOMMENTAR VED FØRSTE PRODUCT*/
-        image: "billeder_spiloversigt/spil_skak.svg"
+        player: ["to"],
+        spillere: "2 per.",
+        image: "../billeder_spiloversigt/spil_skak.svg"
     }
 ];
