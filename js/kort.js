@@ -16,7 +16,7 @@ function gemListe(noegle, liste) {
     localStorage.setItem(noegle, JSON.stringify(liste));
 }
 
-// ===== 2) Favoritter og "sidst set" =====
+// ===== 2) Favoritter =====
 // Tilføjer spillet til favoritter, hvis det ikke er der, ellers fjernes det.
 // Returnerer true, hvis spillet nu ER en favorit.
 function skiftFavorit(id) {
@@ -29,12 +29,6 @@ function skiftFavorit(id) {
     return !erFavorit;
 }
 
-// Gemmer de 6 sidst åbnede spil, det nyeste forrest
-function tilfoejSidstSet(id) {
-    const liste = hentListe("sidstSet").filter((s) => s !== id); // fjern evt. dublet
-    liste.unshift(id);                                           // sæt forrest
-    gemListe("sidstSet", liste.slice(0, 6));                     // behold kun 6
-}
 
 // ===== 3) Selve kortet =====
 // Laver stjernerne (fx ★★★★☆) med en tekst til skærmlæsere (bruges i dialogen)
@@ -107,7 +101,6 @@ function visSpilDialog(id) {
     dialogCategory.textContent = product.category;
     dialogRating.innerHTML = lavStjerner(product.rating);
 
-    tilfoejSidstSet(id); // husk, at spillet er set (bruges til "Du spillede sidst")
     dialog.showModal();
 }
 

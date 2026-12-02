@@ -105,3 +105,11 @@ filterForm.addEventListener("submit", (e) => {
 
 // "Nulstil" rydder felterne. Reset sker FØR felterne er ryddet, derfor setTimeout
 filterForm.addEventListener("reset", () => setTimeout(filtrerProdukter));
+
+// Hvis man kom fra forsiden med en søgning (spiloversigt.html?soeg=uno),
+// så udfyld søgefeltet og vis resultatet med det samme
+const soegFraForside = new URLSearchParams(location.search).get("soeg");
+if (soegFraForside) {
+    searchInput.value = soegFraForside;
+    filtrerProdukter();
+}

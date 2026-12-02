@@ -73,6 +73,10 @@ body {
     justify-self: start;
 }
 
+.logo-link {
+    justify-self: start;
+}
+
 .site-header h1 {
     grid-column: 2;
     font-family: var(--font-titel);

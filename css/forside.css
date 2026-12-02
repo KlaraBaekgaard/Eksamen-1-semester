@@ -169,17 +169,24 @@
     font-family: var(--font-kort);
 }
 
-/* --- Events --- */
+/* --- Events: karrusel, der kører i et loop --- */
 .events {
     margin-top: 24px;
+    overflow: hidden; /* klipper det, der stikker ud til siderne, så vi kun ser en del af rækken */
 }
 
 .foto-raekke {
     list-style: none;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    display: flex;
+    width: max-content;                          /* rækken er lige så bred som alle 8 billeder tilsammen */
     margin-bottom: 20px;
+    animation: foto-loop 40s linear infinite;    /* navn, varighed, jævn fart, gentag uendeligt */
+}
+
+.foto-raekke li {
+    flex: none;                                  /* krymp ikke billederne */
+    width: clamp(180px, 40vw, 320px);            /* mindst 180px, ideelt 40% af skærmen, højst 320px */
+    padding-right: 8px;                          /* afstand mellem billederne */
 }
 
 .foto-raekke img {
@@ -187,6 +194,34 @@
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover; /* beskærer billedet i stedet for at strække det */
+}
+
+/* Rækken står stille, når musen er over karrusellen */
+.events:hover .foto-raekke {
+    animation-play-state: paused;
+}
+
+/* @keyframes er en opskrift på bevægelsen: fra start til slut.
+   -50% betyder "halvdelen af rækken", altså præcis de 4 første billeder. */
+@keyframes foto-loop {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Til dem, der har slået "mindre bevægelse" til i deres system: ingen animation,
+   i stedet kan de scrolle selv */
+@media (prefers-reduced-motion: reduce) {
+    .events {
+        overflow-x: auto;
+    }
+
+    .foto-raekke {
+        animation: none;
+    }
 }
 
 /* --- Knapper (er links, der ligner knapper) --- */

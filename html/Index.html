@@ -18,7 +18,7 @@
 <body class="forside">
     <div class="container">
         <header class="hero">
-            <img src="../billeder_forside/hero.png" alt="Venner sidder omkring et bord og spiller brætspil" class="hero-billede">
+            <img src="../billeder_forside/hero.svg" alt="Venner sidder omkring et bord og spiller brætspil" class="hero-billede">
             <h1 class="hero-titel">SPILHJØRNET</h1>
 
             <!-- En formular sender søgeordet videre til spiloversigten (spiloversigt.html?soeg=...) -->
@@ -51,8 +51,17 @@
 
             <section class="events" aria-label="Events">
                 <ul class="foto-raekke">
-                    <li><img src="../billeder_forside/event_1.jpg" alt="Gæster spiller brætspil i caféen" loading="lazy"></li>
-                    <li><img src="../billeder_forside/event_2.jpg" alt="Nærbillede af et spil i gang" loading="lazy"></li>
+                    <!-- De 4 rigtige billeder -->
+                    <li><img src="../billeder_forside/event_1.svg" alt="Gæster spiller brætspil i caféen"></li>
+                    <li><img src="../billeder_forside/event_2.svg" alt="Nærbillede af et spil i gang"></li>
+                    <li><img src="../billeder_forside/event_3.svg" alt="Beskriv, hvad billede 3 viser"></li>
+                    <li><img src="../billeder_forside/event_4.svg" alt="Beskriv, hvad billede 4 viser"></li>
+
+                    <!-- Kopi af de samme 4 billeder, så loopet kan køre uden hop -->
+                    <li aria-hidden="true"><img src="../billeder_forside/event_1.svg" alt=""></li>
+                    <li aria-hidden="true"><img src="../billeder_forside/event_2.svg" alt=""></li>
+                    <li aria-hidden="true"><img src="../billeder_forside/event_3.svg" alt=""></li>
+                    <li aria-hidden="true"><img src="../billeder_forside/event_4.svg" alt=""></li>
                 </ul>
                 <a href="#" class="knap">Se kommende events</a>
             </section>

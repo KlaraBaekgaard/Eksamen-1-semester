@@ -27,13 +27,23 @@ function visAnbefalet() {
     visKort(anbefaletListe, bedstVurderet, "Ingen anbefalinger lige nu.");
 }
 
-// "Du spillede sidst" = de spil, man sidst har åbnet
+
+// Vælger et antal tilfældige spil. Det er som at blande et spil kort og tage de øverste.
+function tilfaeldigeSpil(antal) {
+    const kopi = [...products]; // en kopi, så den oprindelige liste ikke bliver rodet rundt i
+
+    // Gå bagfra gennem listen, og byt hvert spil med et tilfældigt spil foran det
+    for (let i = kopi.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1)); // et tilfældigt tal mellem 0 og i
+        [kopi[i], kopi[j]] = [kopi[j], kopi[i]];       // bytter plads på de to spil
+    }
+
+    return kopi.slice(0, antal); // tag de første 'antal' spil
+}
+
+// "Du spillede sidst" = 4 tilfældige spil (bare for at give indtryk af, at man har spillet her før)
 function visSidst() {
-    visKort(
-        sidstListe,
-        spilFraIds(hentListe("sidstSet")),
-        "Du har ikke kigget på nogen spil endnu."
-    );
+    visKort(sidstListe, tilfaeldigeSpil(4), "Ingen spil at vise.");
 }
 
 visFavoritter();
