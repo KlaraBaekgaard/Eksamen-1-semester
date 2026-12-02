@@ -99,10 +99,38 @@
 
         <img src="../ikoner/terninge_design.svg" alt="" class="footer-divider">
 
-        <!-- KOPIÉR hele <footer class="site-footer"> ... </footer> fra spiloversigt.html og sæt den ind HER -->
+            <footer class="site-footer">
+              <section class="footer-information">
+                 <h2>Følg os på</h2>
+                  <img src="../ikoner/some_knap.svg" alt="Sociale medier" class="footer-icon">
+                  <ul class="footer-links">
+                       <li><a href="#">Privatliv</a></li>
+                       <li>Kontrolrapport: Sønderhøj 30, 8260 Aarhus</li>
+                  </ul>
+             </section>
+             <address>Kontakt os: <a href="mailto:info@spilhjørnet.dk">info@spilhjørnet.dk</a></address>
+             <p class="copyright"><small>&copy; Spilhjørnet ApS 2026 All rights reserved</small></p>
+             </footer>
     </div>
 
-    <!-- KOPIÉR hele <dialog id="product-dialog"> ... </dialog> fra spiloversigt.html og sæt den ind HER -->
+    <!-- Dialogens indhold (billede, overskrift osv.) udfyldes dynamisk via JavaScript.
+         Derfor er overskriften tom i den statiske HTML, og validatoren kan give en advarsel. -->
+    <dialog id="product-dialog" aria-labelledby="dialog-title">
+        <article class="dialog-content">
+            <img id="dialog-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="product-image">
+            <h2 id="dialog-title">Spilnavn</h2>
+            <p id="dialog-description"></p>
+            <ul class="product-meta">
+                <li id="dialog-minutter" class="product-minutter"></li>
+                <li id="dialog-category" class="product-category"></li>
+            </ul>
+            <div id="dialog-rating" class="product-rating"></div>
+            <!-- method="dialog" lukker dialogen automatisk – ingen JavaScript nødvendig -->
+            <form method="dialog" class="dialog-actions">
+                <button id="dialog-close">Luk</button>
+            </form>
+        </article>
+    </dialog>
 
     <!-- Bundmenuen sidder fast nederst på skærmen -->
     <nav class="tabbar" aria-label="Hovednavigation">

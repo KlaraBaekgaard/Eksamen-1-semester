@@ -1,0 +1,280 @@
+/* ===== Forside ===== */
+/* Fællesting (farver, kort, footer, dialog) ligger i style.css.
+   Her ligger kun det, der er specielt for forsiden. */
+
+.forside {
+    padding-bottom: 110px; /* plads nederst, så bundmenuen ikke dækker footeren */
+}
+
+/* --- Hero: billede, titel, søgefelt og menu --- */
+.hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 260px) 1fr; /* tre kolonner: tom | søgefelt | menu */
+    align-items: center;
+    gap: 12px;
+}
+
+.hero-billede {
+    grid-column: 1 / -1; /* fylder alle tre kolonner */
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+}
+
+/* Titlen ligger ovenpå billedet */
+.hero-titel {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: clamp(3rem, 14vw, 6rem);
+    font-weight: normal;
+    letter-spacing: 4px;
+    line-height: 1;
+    color: var(--spilhjørnet);
+}
+
+/* Søgefeltet (pillen) står i midterste kolonne */
+.soeg-pille {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background-color: var(--filtreringsknap_bg);
+    border-radius: 20px;
+}
+
+/* Fokusramme om hele pillen, når man skriver i feltet */
+.soeg-pille:focus-within {
+    outline: 2px solid var(--spilhjørnet);
+    outline-offset: 2px;
+}
+
+.soeg-knap {
+    display: flex;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.soeg-knap img {
+    width: 18px;
+    height: 18px;
+}
+
+.soeg-felt {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: none;
+    outline: none; /* rammen sidder på hele pillen i stedet */
+    font-family: var(--font-kort);
+    font-size: 0.9rem;
+    color: var(--spilnavn);
+}
+
+.soeg-felt::placeholder {
+    color: var(--spilnavn);
+    opacity: 0.8;
+}
+
+/* Menuen i højre kolonne */
+.menu {
+    grid-column: 3;
+    justify-self: end;
+    position: relative;
+}
+
+.menu summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 1.8rem;
+    line-height: 1;
+    color: var(--spilhjørnet);
+}
+
+.menu summary::-webkit-details-marker {
+    display: none; /* skjuler den lille standardtrekant i Safari */
+}
+
+.menu nav {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 20;
+    min-width: 180px;
+    padding: 8px;
+    background-color: var(--hvid);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.menu ul {
+    list-style: none;
+}
+
+.menu a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: var(--font-kort);
+    color: var(--spilnavn);
+    text-decoration: none;
+}
+
+.menu a:hover {
+    background-color: var(--lyseblaa);
+}
+
+/* --- Sektioner med overskrift --- */
+.sektion {
+    margin-top: 24px;
+}
+
+.sektion h2 {
+    font-family: var(--font-kort);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--spilnavn);
+}
+
+.sektion-midt h2 {
+    text-align: center;
+}
+
+/* --- Karrusel: en række, man kan scrolle sidelæns --- */
+.karrusel {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;                 /* scroll sidelæns, når der ikke er plads */
+    scroll-snap-type: x mandatory;    /* kortene "klikker" på plads, når man scroller */
+    padding: var(--billede-udstik) 4px 24px; /* top: plads til billedet, der stikker op. bund: plads til skyggen */
+    scrollbar-width: thin;
+}
+
+/* Et scroll-område klipper alt, der stikker ud. Derfor er padding-top nødvendig. */
+.karrusel > li {
+    flex: 0 0 220px;                  /* hvert kort er præcis 220px bredt og krymper ikke */
+    scroll-snap-align: start;
+}
+
+.karrusel > .no-products {
+    flex: 1 0 100%;
+    padding: 30px 0;
+    font-size: 1.1rem;
+    font-family: var(--font-kort);
+}
+
+/* --- Events --- */
+.events {
+    margin-top: 24px;
+}
+
+.foto-raekke {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.foto-raekke img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover; /* beskærer billedet i stedet for at strække det */
+}
+
+/* --- Knapper (er links, der ligner knapper) --- */
+.knap {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 12px 36px;
+    background-color: var(--filtreringsknap_bg);
+    color: var(--spilhjørnet);
+    border-radius: 20px;
+    font-family: var(--font-kort);
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.knap:hover {
+    background-color: var(--lyseblaa);
+    transform: translateY(-1px);
+}
+
+/* --- Åbningstider --- */
+.aabningstider {
+    padding-top: 8px; /* her stikker intet op, så den store topplads fra .karrusel er unødvendig */
+}
+
+.aabningstider > li {
+    flex-basis: 150px;
+}
+
+.dag-kort {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 14px 12px;
+    background-color: var(--hvid);
+    border: 2px solid var(--filtreringsknap_bg);
+    border-radius: 16px;
+    font-family: var(--font-kort);
+    text-align: center;
+    color: var(--spilnavn);
+}
+
+.dag-dato {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.knap-lille {
+    margin-top: 8px;
+    padding: 4px 14px;
+    background-color: var(--læs_mere_knap);
+    border-radius: 12px;
+    color: var(--spilhjørnet);
+    font-size: 0.8rem;
+    text-decoration: none;
+}
+
+/* --- Bundmenu, fast nederst på skærmen --- */
+.tabbar {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    width: min(90%, 360px);
+    background-color: var(--hvid);
+    border-radius: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    z-index: 500;
+}
+
+.tabbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 8px;
+}
+
+.tabbar a {
+    display: block;
+    padding: 6px;
+    border-radius: 12px;
+}
+
+.tabbar img {
+    display: block;
+    width: 28px;
+    height: 28px;
+}
