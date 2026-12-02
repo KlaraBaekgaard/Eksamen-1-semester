@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Spilhjørnet: Se dine favoritter, anbefalede spil og vores åbningstider.">
+    <link rel="icon" type="image/svg+xml" href="../favicon/favicon_terning.svg">
+    <title>Spilhjørnet – Forside</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Jomhuria&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/forside.css">
+</head>
+
+<body class="forside">
+    <div class="container">
+        <header class="hero">
+            <img src="../billeder_forside/hero.png" alt="Venner sidder omkring et bord og spiller brætspil" class="hero-billede">
+            <h1 class="hero-titel">SPILHJØRNET</h1>
+
+            <!-- En formular sender søgeordet videre til spiloversigten (spiloversigt.html?soeg=...) -->
+            <form action="spiloversigt.html" method="get" role="search" class="soeg-pille">
+                <button type="submit" class="soeg-knap" aria-label="Søg">
+                    <img src="../ikoner/search_knap.svg" alt="">
+                </button>
+                <input type="search" name="soeg" placeholder="Søg efter spil" aria-label="Søg efter spil" class="soeg-felt">
+            </form>
+
+            <!-- <details> er en menu, der kan foldes ud uden JavaScript -->
+            <details class="menu">
+                <summary aria-label="Menu">☰</summary>
+                <nav aria-label="Hovedmenu">
+                    <ul>
+                        <li><a href="index.html">Forside</a></li>
+                        <li><a href="spiloversigt.html">Spiloversigt</a></li>
+                    </ul>
+                </nav>
+            </details>
+
+            <img src="../ikoner/terninge_design.svg" alt="" class="dice-divider">
+        </header>
+
+        <main>
+            <section class="sektion" id="favoritter" aria-labelledby="favoritter-titel">
+                <h2 id="favoritter-titel">Dine favoritter:</h2>
+                <ul id="favoritter-liste" class="karrusel kort-liste"></ul>
+            </section>
+
+            <section class="events" aria-label="Events">
+                <ul class="foto-raekke">
+                    <li><img src="../billeder_forside/event_1.jpg" alt="Gæster spiller brætspil i caféen" loading="lazy"></li>
+                    <li><img src="../billeder_forside/event_2.jpg" alt="Nærbillede af et spil i gang" loading="lazy"></li>
+                </ul>
+                <a href="#" class="knap">Se kommende events</a>
+            </section>
+
+            <img src="../ikoner/terninge_design.svg" alt="" class="dice-divider">
+
+            <section class="sektion" aria-labelledby="anbefalet-titel">
+                <h2 id="anbefalet-titel">Anbefalet til dig</h2>
+                <ul id="anbefalet-liste" class="karrusel kort-liste"></ul>
+            </section>
+
+            <section class="sektion" aria-labelledby="sidst-titel">
+                <h2 id="sidst-titel">Du spillede sidst:</h2>
+                <ul id="sidst-liste" class="karrusel kort-liste"></ul>
+                <a href="spiloversigt.html" class="knap">Se spil udvalgt her</a>
+            </section>
+
+            <img src="../ikoner/terninge_design.svg" alt="" class="dice-divider">
+
+            <section class="sektion sektion-midt" aria-labelledby="aabningstider-titel">
+                <h2 id="aabningstider-titel">åbningstider:</h2>
+                <ul class="karrusel aabningstider">
+                    <li class="dag-kort">
+                        <p>Torsdag d.</p>
+                        <p class="dag-dato"><time datetime="2026-12-03">03/12</time></p>
+                        <p>kl 12:00-18:00</p>
+                        <a href="#" class="knap-lille">Reserver bord</a>
+                    </li>
+                    <li class="dag-kort">
+                        <p>Fredag d.</p>
+                        <p class="dag-dato"><time datetime="2026-12-04">04/12</time></p>
+                        <p>kl 12:00-18:00</p>
+                        <a href="#" class="knap-lille">Reserver bord</a>
+                    </li>
+                    <li class="dag-kort">
+                        <p>Torsdag d.</p>
+                        <p class="dag-dato"><time datetime="2026-12-10">10/12</time></p>
+                        <p>kl 12:00-18:00</p>
+                        <a href="#" class="knap-lille">Reserver bord</a>
+                    </li>
+                </ul>
+            </section>
+        </main>
+
+        <img src="../ikoner/terninge_design.svg" alt="" class="footer-divider">
+
+        <!-- KOPIÉR hele <footer class="site-footer"> ... </footer> fra spiloversigt.html og sæt den ind HER -->
+    </div>
+
+    <!-- KOPIÉR hele <dialog id="product-dialog"> ... </dialog> fra spiloversigt.html og sæt den ind HER -->
+
+    <!-- Bundmenuen sidder fast nederst på skærmen -->
+    <nav class="tabbar" aria-label="Hovednavigation">
+        <ul>
+            <li><a href="spiloversigt.html"><img src="../ikoner/nav_spil.svg" alt="Spil"></a></li>
+            <li><a href="#"><img src="../ikoner/nav_events.svg" alt="Events"></a></li>
+            <li><a href="#"><img src="../ikoner/nav_profil.svg" alt="Profil"></a></li>
+            <li><a href="#favoritter"><img src="../ikoner/nav_favoritter.svg" alt="Favoritter"></a></li>
+        </ul>
+    </nav>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/kort.js"></script>
+    <script src="../js/forside.js"></script>
+</body>
+
+</html>
