@@ -537,11 +537,28 @@ body {
     stroke-linejoin: round;
 }
 
-/* Er hjertet trykket ind, fyldes det ud */
-.favorit-knap[aria-pressed="true"] svg {
-    fill: currentColor;
+/* Hjertet er dine egne tegninger, brugt som "maske":
+   CSS maler en flade i knappens farve og klipper den ud i hjertets form */
+.hjerte {
+    display: block;
+    width: 28px;
+    height: 28px;
+    background-color: currentColor;
+    -webkit-mask: url("../ikoner/nav_favoritter.svg") center / contain no-repeat;
+    mask: url("../ikoner/nav_favoritter.svg") center / contain no-repeat;
+    transition: var(--transition);
 }
 
+/* Liket: hjertet bliver rødt, vokser lidt og skifter til det udfyldte hjerte */
+.favorit-knap[aria-pressed="true"] {
+    color: #779199; 
+}
+
+.favorit-knap[aria-pressed="true"] .hjerte {
+    -webkit-mask-image: url("../ikoner/nav_favoritter_liket.svg");
+    mask-image: url("../ikoner/nav_favoritter_liket.svg");
+    transform: scale(1.15);
+}
 
 .product-image {
     width: 100%;
