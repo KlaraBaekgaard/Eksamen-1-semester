@@ -1,11 +1,5 @@
 // Nedenstående objektliste udgør løsningens "Grundmængde"
-// Variablen "products" er global - dvs. tilgængelig for hele løsningen.
-//
-// Forklaring af felterne:
-//   minutter : de rigtige antal minutter (bruges til filtrering og sortering)
-//   player   : DE RIGTIGE værdier, som bruges i JavaScript og HTML (value på checkboksene)
-//   spillere : bruges KUN til visningen på kortet (fx "2-8 per.")
-//   image    : stien er skrevet ud fra html-mappen, hvor index.html ligger
+
 const products = [
     {
         id: 1,

@@ -1,14 +1,11 @@
 // -------------- Fælles kode til kort, favoritter og dialogboks -----------------
 // Bruges af BÅDE forsiden (index.html) og spiloversigten (spiloversigt.html).
 
-// ===== 1) Gem og hent lister i browserens localStorage =====
-// localStorage kan kun gemme tekst. Derfor laver vi en liste om til tekst (JSON.stringify),
-// når vi gemmer, og tilbage til en liste (JSON.parse), når vi henter.
 function hentListe(noegle) {
     try {
         return JSON.parse(localStorage.getItem(noegle)) || [];
     } catch {
-        return []; // hvis noget går galt, starter vi bare med en tom liste
+        return []; 
     }
 }
 
@@ -16,9 +13,7 @@ function gemListe(noegle, liste) {
     localStorage.setItem(noegle, JSON.stringify(liste));
 }
 
-// ===== 2) Favoritter =====
-// Tilføjer spillet til favoritter, hvis det ikke er der, ellers fjernes det.
-// Returnerer true, hvis spillet nu ER en favorit.
+
 function skiftFavorit(id) {
     const favoritter = hentListe("favoritter");
     const erFavorit = favoritter.includes(id);
@@ -30,17 +25,16 @@ function skiftFavorit(id) {
 }
 
 
-// ===== 3) Selve kortet =====
-// Laver stjernerne (fx ★★★★☆) med en tekst til skærmlæsere (bruges i dialogen)
+
 function lavStjerner(rating) {
     const stjerner = "★".repeat(rating) + "☆".repeat(5 - rating);
     return `<span role="img" aria-label="Vurdering: ${rating} ud af 5">${stjerner}</span>`;
 }
 
-// Laver HTML-teksten til ÉT kort (ét <li> med et <article> indeni)
+
 function lavKort(product) {
     const erFavorit = hentListe("favoritter").includes(product.id);
-    const antalSpillere = product.spillere.replace(" per.", ""); // "2-8 per." bliver til "2-8"
+    const antalSpillere = product.spillere.replace(" per.", ""); 
 
     return `
         <li>
@@ -69,7 +63,7 @@ function lavKort(product) {
     `;
 }
 
-// Viser en liste af spil som kort inde i en <ul>. Er listen tom, vises en besked i stedet.
+
 function visKort(container, liste, tomTekst) {
     if (liste.length === 0) {
         container.innerHTML = `<li class="no-products">${tomTekst}</li>`;
@@ -78,7 +72,7 @@ function visKort(container, liste, tomTekst) {
     container.innerHTML = liste.map(lavKort).join("");
 }
 
-// ===== 4) Dialogboksen =====
+
 const dialog = document.getElementById("product-dialog");
 const dialogImage = document.getElementById("dialog-image");
 const dialogTitle = document.getElementById("dialog-title");
@@ -102,34 +96,31 @@ function visSpilDialog(id) {
     dialog.showModal();
 }
 
-// Klik på baggrunden uden for dialogen lukker den
+
 dialog.addEventListener("click", (e) => {
     if (e.target === dialog) dialog.close();
 });
 
-// ===== 5) Klik på kort og hjerter =====
-// ÉN lytter til hele siden (event delegation). Den virker også på kort, der først bliver
-// lavet senere af JavaScript.
+
 document.addEventListener("click", (e) => {
-    // Klik på kortet (den usynlige knap, der dækker hele kortet) => åbn dialog
     const kortKnap = e.target.closest(".kort-knap");
     if (kortKnap) {
         visSpilDialog(Number(kortKnap.dataset.id));
         return;
     }
 
-    // Klik på hjertet => skift favorit
+    
     const hjerteKnap = e.target.closest(".favorit-knap");
     if (hjerteKnap) {
         const id = Number(hjerteKnap.dataset.id);
         const erFavorit = skiftFavorit(id);
 
-        // Samme spil kan stå flere steder på forsiden, så alle dets hjerter opdateres
+        
         document.querySelectorAll(`.favorit-knap[data-id="${id}"]`).forEach((knap) => {
             knap.setAttribute("aria-pressed", erFavorit);
         });
 
-        // "Råb" til resten af siden, at favoritterne er ændret (forsiden lytter til dette)
+        
         document.dispatchEvent(new CustomEvent("favoritterAendret"));
     }
 });

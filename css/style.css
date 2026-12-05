@@ -30,14 +30,12 @@
     --searchbar: #F0F6F7;
     --sekundærsearchbar: #ADC6CE;
 
-    /* Skrifttyper:
-       Jomhuria      = titler, spilkort, hovedtitler
-       Josefin Sans  = undertekster og brødtekst */
+    
     --font-titel: 'Jomhuria', sans-serif;
     --font-tekst: 'Josefin Sans', sans-serif;
     --font-kort: 'Inter', sans-serif;
-    --billede-udstik: 50px;   /* hvor mange pixels billedet stikker op over kortet */
-    --kort-radius: 28px;      /* hvor runde kortets hjørner er */
+    --billede-udstik: 50px;   
+    --kort-radius: 28px;      
 }
 
 body {
@@ -52,13 +50,13 @@ body {
     padding: 20px;
 }
 
-/* Tydelig fokusmarkering ved tastaturnavigation */
+
 :focus-visible {
     outline: 2px solid var(--spilhjørnet);
     outline-offset: 2px;
 }
 
-/* Header */
+
 .site-header {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -101,7 +99,7 @@ body {
     padding-top: 40px;
 }
 
-/* Søgeområde */
+
 .search-container {
     display: flex;
     flex-wrap: wrap;
@@ -150,7 +148,7 @@ body {
     cursor: pointer;
     color: var(--spilnavn);
 
-    /* Egen pil, så placeringen kan styres */
+    
     appearance: none;
     -webkit-appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8' fill='none' stroke='%2374919F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");
@@ -187,7 +185,7 @@ body {
     transform: translateY(-1px);
 }
 
-/* Slide-in filterpanel */
+
 .filter-panel {
     position: fixed;
     top: 0;
@@ -201,7 +199,6 @@ body {
     transition: var(--transition);
     display: flex;
     flex-direction: column;
-    /* Skjult for tastatur og skærmlæsere, når panelet er lukket */
     visibility: hidden;
 }
 
@@ -239,7 +236,7 @@ body {
     transform: rotate(90deg);
 }
 
-/* Formularen fylder resten af panelet, så footeren ligger nederst */
+
 .filter-form {
     display: flex;
     flex-direction: column;
@@ -273,7 +270,7 @@ body {
     font-size: 1.3rem;
 }
 
-/* Lister med afkrydsningsfelter og radioknapper (kategori, spilletid, vurdering, spillere) */
+
 .option-list {
     list-style: none;
     display: flex;
@@ -301,7 +298,7 @@ body {
     cursor: pointer;
 }
 
-/* Selvvalgt spilletid (min/max) */
+
 .minutter-range {
     display: flex;
     align-items: center;
@@ -322,7 +319,7 @@ body {
     font-weight: bold;
 }
 
-/* Filter footer */
+
 .filter-footer {
     display: flex;
     gap: 10px;
@@ -363,7 +360,7 @@ body {
     background-color: var(--lyseblaa);
 }
 
-/* Overlay */
+
 .overlay {
     position: fixed;
     top: 0;
@@ -382,7 +379,7 @@ body {
     visibility: visible;
 }
 
-/* Produkter container */
+
 .products-container {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -401,18 +398,18 @@ body {
 
 
 
-/* ===== Nyt spilkort ===== */
+
 .kort-liste {
     list-style: none;
 }
 
-/* Hvert <li> fylder hele sin celle, så alle kort i en række bliver lige høje */
+
 .kort-liste > li {
     display: flex;
 }
 
 .kort {
-    position: relative; /* gør, at den usynlige klik-knap kan dække hele kortet */
+    position: relative; 
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -432,7 +429,7 @@ body {
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
 }
 
-/* Negativ margin-top trækker billedet OP over kortets kant */
+
 .kort-billede {
     width: 75%;
     aspect-ratio: 1;
@@ -443,7 +440,7 @@ body {
 
 .kort-kategori {
     font-size: 0.95rem;
-    text-transform: capitalize; /* "selskabsspil" bliver til "Selskabsspil" */
+    text-transform: capitalize; 
 }
 
 .kort-titel {
@@ -453,7 +450,7 @@ body {
     margin: 2px 0 12px;
 }
 
-/* Titlen er en knap, men skal ligne almindelig tekst */
+
 .kort-knap {
     background: none;
     border: none;
@@ -463,15 +460,15 @@ body {
     cursor: pointer;
 }
 
-/* Trick: et usynligt lag, der dækker hele kortet (og billedet), så man kan klikke hvor som helst */
+
 .kort-knap::after {
     content: "";
     position: absolute;
-    inset: calc(var(--billede-udstik) * -1) 0 0 0; /* top højre bund venstre */
+    inset: calc(var(--billede-udstik) * -1) 0 0 0; 
     border-radius: var(--kort-radius);
 }
 
-/* Fokusramme om hele kortet, når man bruger tastatur */
+
 .kort-knap:focus-visible {
     outline: none;
 }
@@ -481,14 +478,14 @@ body {
     outline-offset: 2px;
 }
 
-/* Bunden: pillerne og hjertet på en række */
+
 .kort-bund {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    margin-top: auto; /* skubber bunden ned, hvis titlen kun fylder én linje */
+    margin-top: auto; 
 }
 
 .kort-tags {
@@ -515,7 +512,7 @@ body {
     height: 16px;
 }
 
-/* Hjertet ligger OVEN på det usynlige lag (z-index), så det kan trykkes for sig selv */
+
 .favorit-knap {
     position: relative;
     z-index: 1;
@@ -537,8 +534,7 @@ body {
     stroke-linejoin: round;
 }
 
-/* Hjertet er dine egne tegninger, brugt som "maske":
-   CSS maler en flade i knappens farve og klipper den ud i hjertets form */
+
 .hjerte {
     display: block;
     width: 28px;
@@ -549,7 +545,7 @@ body {
     transition: var(--transition);
 }
 
-/* Liket: hjertet bliver rødt, vokser lidt og skifter til det udfyldte hjerte */
+
 .favorit-knap[aria-pressed="true"] {
     color: #779199; 
 }
@@ -569,8 +565,6 @@ body {
 
 
 
-
-/* Kategori og tid i dialogboksen */
 .product-meta {
     list-style: none;
     font-family: var(--font-tekst);
@@ -597,7 +591,6 @@ body {
 }
 
 
-/* Footer */
 .site-footer {
     text-align: center;
     padding: 40px;
@@ -635,7 +628,7 @@ body {
     margin-top: 20px;
 }
 
-/* Dialogboks */
+
 dialog {
     margin: auto;
     border: none;
@@ -732,14 +725,14 @@ dialog::backdrop {
     }
 }
 
-/* Mindre bevægelse for dem, der har slået det til i deres system */
+
 @media (prefers-reduced-motion: reduce) {
     * {
         transition-duration: 0.01ms !important;
     }
 }
 
-/* Scrollbar i filterpanelet */
+
 .filter-content::-webkit-scrollbar {
     width: 8px;
 }

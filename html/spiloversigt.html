@@ -59,7 +59,7 @@
                             </ul>
                         </fieldset>
 
-                        <!-- Værdierne (15, 30, 45, 60, over60) bruges som nøgler i "tidsIntervaller" i scriptfiltrering.js -->
+                        
                         <fieldset class="filter-group">
                             <legend class="filter-label">Spilletid</legend>
                             <ul class="option-list">
@@ -71,7 +71,7 @@
                             </ul>
                         </fieldset>
 
-                        <!-- SLETTES (hvis I fjerner den, så fjern også min/max-linjerne i scriptfiltrering.js) -->
+                        
                         <fieldset class="filter-group">
                             <legend class="filter-label">Spilletid (selvvalgt)</legend>
                             <div class="minutter-range">
@@ -132,8 +132,7 @@
         </footer>
     </div>
 
-    <!-- Dialogens indhold (billede, overskrift osv.) udfyldes dynamisk via JavaScript.
-         Derfor er overskriften tom i den statiske HTML, og validatoren kan give en advarsel. -->
+    
     <dialog id="product-dialog" aria-labelledby="dialog-title">
         <article class="dialog-content">
             <img id="dialog-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="product-image">
@@ -144,7 +143,7 @@
                 <li id="dialog-category" class="product-category"></li>
             </ul>
             <div id="dialog-rating" class="product-rating"></div>
-            <!-- method="dialog" lukker dialogen automatisk – ingen JavaScript nødvendig -->
+    
             <form method="dialog" class="dialog-actions">
                 <button id="dialog-close">Luk</button>
             </form>

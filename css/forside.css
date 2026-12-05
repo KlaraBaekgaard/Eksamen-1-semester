@@ -1,29 +1,28 @@
 /* ===== Forside ===== */
-/* Fællesting (farver, kort, footer, dialog) ligger i style.css.
-   Her ligger kun det, der er specielt for forsiden. */
+
 
 .forside {
     padding-bottom: 110px; /* plads nederst, så bundmenuen ikke dækker footeren */
 }
 
-/* --- Hero: billede, titel, søgefelt og menu --- */
+
 .hero {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr minmax(0, 260px) 1fr; /* tre kolonner: tom | søgefelt | menu */
+    grid-template-columns: 1fr minmax(0, 260px) 1fr; 
     align-items: center;
     gap: 12px;
 }
 
 .hero-billede {
-    grid-column: 1 / -1; /* fylder alle tre kolonner */
+    grid-column: 1 / -1; 
     display: block;
     width: 100%;
     max-height: 420px;
     object-fit: contain;
 }
 
-/* Titlen ligger ovenpå billedet */
+
 .hero-titel {
     position: absolute;
     top: 8px;
@@ -37,7 +36,7 @@
     color: var(--spilhjørnet);
 }
 
-/* Søgefeltet (pillen) står i midterste kolonne */
+
 .soeg-pille {
     grid-column: 2;
     display: flex;
@@ -48,7 +47,7 @@
     border-radius: 20px;
 }
 
-/* Fokusramme om hele pillen, når man skriver i feltet */
+
 .soeg-pille:focus-within {
     outline: 2px solid var(--spilhjørnet);
     outline-offset: 2px;
@@ -71,7 +70,7 @@
     min-width: 0;
     background: none;
     border: none;
-    outline: none; /* rammen sidder på hele pillen i stedet */
+    outline: none; 
     font-family: var(--font-kort);
     font-size: 0.9rem;
     color: var(--spilnavn);
@@ -82,7 +81,7 @@
     opacity: 0.8;
 }
 
-/* Menuen i højre kolonne */
+
 .menu {
     grid-column: 3;
     justify-self: end;
@@ -98,7 +97,7 @@
 }
 
 .menu summary::-webkit-details-marker {
-    display: none; /* skjuler den lille standardtrekant i Safari */
+    display: none; 
 }
 
 .menu nav {
@@ -130,7 +129,7 @@
     background-color: var(--lyseblaa);
 }
 
-/* --- Sektioner med overskrift --- */
+
 .sektion {
     margin-top: 24px;
 }
@@ -146,19 +145,19 @@
     text-align: center;
 }
 
-/* --- Karrusel: en række, man kan scrolle sidelæns --- */
+
 .karrusel {
     display: flex;
     gap: 16px;
-    overflow-x: auto;                 /* scroll sidelæns, når der ikke er plads */
-    scroll-snap-type: x mandatory;    /* kortene "klikker" på plads, når man scroller */
-    padding: var(--billede-udstik) 4px 24px; /* top: plads til billedet, der stikker op. bund: plads til skyggen */
+    overflow-x: auto;                 
+    scroll-snap-type: x mandatory;    
+    padding: var(--billede-udstik) 4px 24px; 
     scrollbar-width: thin;
 }
 
-/* Et scroll-område klipper alt, der stikker ud. Derfor er padding-top nødvendig. */
+
 .karrusel > li {
-    flex: 0 0 220px;                  /* hvert kort er præcis 220px bredt og krymper ikke */
+    flex: 0 0 220px;                  
     scroll-snap-align: start;
 }
 
@@ -169,40 +168,39 @@
     font-family: var(--font-kort);
 }
 
-/* --- Events: karrusel, der kører i et loop --- */
+
 .events {
     margin-top: 24px;
-    overflow: hidden; /* klipper det, der stikker ud til siderne, så vi kun ser en del af rækken */
+    overflow: hidden; 
 }
 
 .foto-raekke {
     list-style: none;
     display: flex;
-    width: max-content;                          /* rækken er lige så bred som alle 8 billeder tilsammen */
+    width: max-content;                          
     margin-bottom: 20px;
-    animation: foto-loop 40s linear infinite;    /* navn, varighed, jævn fart, gentag uendeligt */
+    animation: foto-loop 40s linear infinite;    
 }
 
 .foto-raekke li {
-    flex: none;                                  /* krymp ikke billederne */
-    width: clamp(180px, 40vw, 320px);            /* mindst 180px, ideelt 40% af skærmen, højst 320px */
-    padding-right: 8px;                          /* afstand mellem billederne */
+    flex: none;                              
+    width: clamp(180px, 40vw, 320px);            
+    padding-right: 8px;                          
 }
 
 .foto-raekke img {
     display: block;
     width: 100%;
     aspect-ratio: 4 / 5;
-    object-fit: cover; /* beskærer billedet i stedet for at strække det */
+    object-fit: cover; 
 }
 
-/* Rækken står stille, når musen er over karrusellen */
+
 .events:hover .foto-raekke {
     animation-play-state: paused;
 }
 
-/* @keyframes er en opskrift på bevægelsen: fra start til slut.
-   -50% betyder "halvdelen af rækken", altså præcis de 4 første billeder. */
+
 @keyframes foto-loop {
     from {
         transform: translateX(0);
@@ -212,8 +210,7 @@
     }
 }
 
-/* Til dem, der har slået "mindre bevægelse" til i deres system: ingen animation,
-   i stedet kan de scrolle selv */
+
 @media (prefers-reduced-motion: reduce) {
     .events {
         overflow-x: auto;
@@ -224,11 +221,11 @@
     }
 }
 
-/* --- Knapper (er links, der ligner knapper) --- */
+
 .knap {
     display: block;
     width: fit-content;
-    margin: 0 auto;
+    margin: 0 auto 40px;
     padding: 12px 36px;
     background-color: var(--filtreringsknap_bg);
     color: var(--spilhjørnet);
@@ -244,9 +241,9 @@
     transform: translateY(-1px);
 }
 
-/* --- Åbningstider --- */
+
 .aabningstider {
-    padding-top: 8px; /* her stikker intet op, så den store topplads fra .karrusel er unødvendig */
+    padding-top: 8px; 
 }
 
 .aabningstider > li {
@@ -282,7 +279,7 @@
     text-decoration: none;
 }
 
-/* --- Bundmenu, fast nederst på skærmen --- */
+
 .tabbar {
     position: fixed;
     left: 50%;
