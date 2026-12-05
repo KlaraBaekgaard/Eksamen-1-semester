@@ -25,6 +25,12 @@ const sorteringer = {
 };
 
 
+function spillerInterval(tekst) {
+    const [min, max] = tekst.match(/\d+/g).map(Number);
+    return [min, max ?? min]; // står der kun ét tal, er mindst og højst det samme
+}
+
+
 function valgteVaerdier(name) {
     return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(
         (felt) => felt.value
@@ -36,7 +42,7 @@ function filtrerProdukter() {
     const soegetekst = searchInput.value.toLowerCase().trim();
     const kategorier = valgteVaerdier("category");
     const tider = valgteVaerdier("minutter");
-    const spillere = valgteVaerdier("player");
+    const spillere = valgteVaerdier("player").map(Number);
     const minRating =
         Number(document.querySelector('input[name="rating"]:checked')?.value) || 0;
     const minMinutter = parseFloat(minMinutterInput.value); 
@@ -61,8 +67,10 @@ function filtrerProdukter() {
             });
 
         
+        const [minSpillere, maxSpillere] = spillerInterval(p.spillere);
         const matcherSpillere =
-            spillere.length === 0 || p.player.some((s) => spillere.includes(s));
+            spillere.length === 0 ||
+            spillere.some((antal) => antal >= minSpillere && antal <= maxSpillere);
 
         const matcherRating = p.rating >= minRating;
 
