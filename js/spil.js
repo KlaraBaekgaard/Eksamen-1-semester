@@ -115,6 +115,10 @@ function visSpil() {
     vennerKnap.addEventListener("click", () => {
         vennerSektion.hidden = !vennerSektion.hidden;
         vennerKnap.setAttribute("aria-expanded", !vennerSektion.hidden);
+        vennerKnap.setAttribute(
+            "aria-label",
+            vennerSektion.hidden ? "Vis vennernes ratings" : "Skjul vennernes ratings"
+        );
     });
 
    fyldListe(forberedelseSektion, forberedelseListe, d.forberedelse);
@@ -132,12 +136,10 @@ function visSpil() {
 
     if (d.qr) {
         videoQr.src = d.qr;
-        if (d.video) {
-            videoLink.href = d.video;
-        } else {
-            videoLink.removeAttribute("href");
-        }
-        videoSektion.hidden = false;
+    }
+
+    if (d.video) {
+        videoLink.href = d.video;
     }
 }
 

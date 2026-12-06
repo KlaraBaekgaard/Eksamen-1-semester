@@ -30,7 +30,11 @@
             </button>
 
             <details class="menu">
-                <summary aria-label="Menu">☰</summary>
+                <summary aria-label="Menu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 6h18M3 12h18M3 18h18" />
+                    </svg>
+                </summary>
                 <nav aria-label="Hovedmenu">
                     <ul>
                         <li><a href="index.html">Forside</a></li>
@@ -80,15 +84,15 @@
                         <button type="button" class="stjerne-knap" data-vaerdi="4" aria-label="4 stjerner">☆</button>
                         <button type="button" class="stjerne-knap" data-vaerdi="5" aria-label="5 stjerner">☆</button>
                     </span>
-                    <button type="button" id="venner-knap" class="chevron" aria-expanded="true" aria-controls="venner"
-                        aria-label="Skjul vennernes ratings">
+                    <button type="button" id="venner-knap" class="chevron" aria-expanded="false" aria-controls="venner"
+                        aria-label="Vis vennernes ratings">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M18 15l-6-6-6 6" />
                         </svg>
                     </button>
                 </section>
 
-                <section id="venner" class="venner" aria-labelledby="venner-titel">
+                <section id="venner" class="venner" aria-labelledby="venner-titel" hidden>
                     <h2 id="venner-titel">Mine venner:</h2>
                     <ul id="venner-liste"></ul>
                 </section>
@@ -109,10 +113,10 @@
                     </section>
                 </section>
 
-                <section id="video-sektion" class="video-sektion" aria-labelledby="video-titel" hidden>
+                <section id="video-sektion" class="video-sektion" aria-labelledby="video-titel">
                     <h2 id="video-titel">Video gennemgang</h2>
-                    <a id="video-link" href="#" target="_blank" rel="noopener">
-                        <img id="video-qr" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="QR-kode til videogennemgang">
+                    <a id="video-link" target="_blank" rel="noopener">
+                        <img id="video-qr" src="../billeder_spiloversigt/qr_video.svg" alt="QR-kode til videogennemgang">
                     </a>
                 </section>
             </article>

@@ -12,10 +12,11 @@
 }
 
 .tilbage {
-    margin-right: auto;
-    display: flex;
-    padding: 4px;
     color: var(--sort);
+}
+
+.spil-topbar .tilbage {
+    margin-right: auto;
 }
 
 .tilbage svg {
@@ -217,7 +218,7 @@
 }
 
 .regler-boks {
-    margin: 0 4px 24px;
+    margin: 32px 4px 24px;
     padding: 20px 22px;
     border: 5px solid var(--footer-bg);
     border-radius: 36px;
@@ -278,4 +279,35 @@
     list-style: none;
     padding-left: 16px;
     margin-top: 4px;
+}
+
+.tilbage,
+.spil-topbar .favorit-knap,
+.menu summary {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+}
+
+.menu summary svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+
+.spil-tags li:first-child {
+    margin-left: auto;
+}
+
+.spil-tags li:last-child {
+    margin-right: auto;
 }
