@@ -786,3 +786,27 @@ dialog::backdrop {
 .filter-content::-webkit-scrollbar-thumb:hover {
     background: var(--dark-gray);
 }
+
+
+.reserver-knap {
+    display: block;
+    margin: 40px auto;
+    padding: 14px 48px;
+    font-family: var(--font-titel);
+    font-size: 2rem;
+    letter-spacing: 1px;
+    color: #0f2a3a;
+    background-color: var(--footer-bg);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.reserver-knap:hover {
+    filter: brightness(0.95);
+}
+
+.reserver-knap:focus-visible {
+    outline: 3px solid #0f2a3a;
+    outline-offset: 3px;
+}

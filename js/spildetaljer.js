@@ -393,7 +393,7 @@ const spilDetaljer = {
         qr: ""
     },
 
-    20: {
+    19: {
         spillere: "3-4",
         tid: "60 min",
         bgg: "7,09",
@@ -417,7 +417,7 @@ const spilDetaljer = {
         qr: ""
     },
 
-    21: {
+    20: {
         spillere: "2",
         tid: "30 min",
         bgg: "7,11",
@@ -440,7 +440,7 @@ const spilDetaljer = {
         qr: ""
     },
 
-    22: {
+    21: {
         spillere: "2-6",
         tid: "30 min",
         bgg: "5,67",

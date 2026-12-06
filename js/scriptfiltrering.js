@@ -19,6 +19,7 @@ const sorteringer = {
     populaere: (a, b) => b.rating - a.rating,
     "minutter-stigende": (a, b) => a.minutter - b.minutter,
     "minutter-faldende": (a, b) => b.minutter - a.minutter,
+    alfabetisk: (a, b) => a.title.localeCompare(b.title, "da"),
 };
 
 

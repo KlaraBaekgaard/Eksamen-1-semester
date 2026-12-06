@@ -181,7 +181,7 @@ const products = [
         id: 17,
         title: "Codenames",
         description: "Codenames er et sjovt holdspil, hvor man giver hints med ét ord for at få sit hold til at gætte de rigtige ord på spillepladen uden at ramme modstanderens agenter.",
-        minutter: 15,
+        minutter: 30,
         category: "selskabsspil",
         rating: 5,
         player: ["fire", "fem", "merefem"],
