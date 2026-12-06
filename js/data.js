@@ -20,14 +20,14 @@ const products = [
         category: "quizspil",
         rating: 4,
         player: ["to", "tre", "fire", "fem", "merefem"],
-        spillere: "2-8 per.",
+        spillere: "2-6 per.",
         image: "../billeder_spiloversigt/spil_bezzerwizzer.svg"
     },
     {
         id: 3,
         title: "Matador",
         description: "Matador er et klassisk strategisk brætspil, hvor man køber grunde, bygger huse og hoteller og prøver at få de andre spillere til at gå fallit.",
-        minutter: 90,
+        minutter: 60,
         category: "brætspil",
         rating: 4,
         player: ["to", "tre", "fire", "fem", "merefem"],
@@ -42,7 +42,7 @@ const products = [
         category: "brætspil",
         rating: 4,
         player: ["to", "tre", "fire", "fem", "merefem"],
-        spillere: "2-8 per.",
+        spillere: "2-6 per.",
         image: "../billeder_spiloversigt/spil_sequence.svg"
     },
     {
@@ -53,40 +53,40 @@ const products = [
         category: "selskabsspil",
         rating: 4,
         player: ["to", "tre", "fire", "fem", "merefem"],
-        spillere: "2-8 per.",
+        spillere: "2-6 per.",
         image: "../billeder_spiloversigt/spil_alias.svg"
     },
     {
         id: 6,
         title: "Spillekort",
         description: "Spillekort er et klassisk kortspil, hvor man kan spille mange forskellige spil med venner og familie, fra simple kortlege til strategiske spil.",
-        minutter: 90,
+        minutter: 15,
         category: "kortspil",
         rating: 5,
         player: ["to", "tre", "fire", "fem", "merefem"],
-        spillere: "2-8 per.",
+        spillere: "2-6 per.",
         image: "../billeder_spiloversigt/spil_spillekort.svg"
     },
     {
         id: 7,
         title: "Terninger",
         description: "Terninger er et klassisk spiltilbehør, der kan bruges til mange forskellige spil, hvor man slår med terningerne og lader heldet afgøre næste træk.",
-        minutter: 90,
+        minutter: 15,
         category: "selskabsspil",
         rating: 5,
         player: ["to", "tre", "fire", "fem", "merefem"],
-        spillere: "2-8 per.",
+        spillere: "2-6 per.",
         image: "../billeder_spiloversigt/spil_terninger.svg"
     },
     {
         id: 8,
         title: "UNO",
         description: "UNO er et sjovt kortspil, hvor man skal komme af med sine kort ved at matche farver og tal, og være den første til at slippe af med alle sine kort.",
-        minutter: 30,
+        minutter: 15,
         category: "kortspil",
         rating: 4,
         player: ["to", "tre", "fire", "fem", "merefem"],
-        spillere: "2-8 per.",
+        spillere: "2-6 per.",
         image: "../billeder_spiloversigt/spil_uno.svg"
     },
     {
@@ -104,18 +104,18 @@ const products = [
         id: 10,
         title: "Flip 7",
         description: "Flip 7 er et sjovt og nervepirrende kortspil, hvor man trækker kort og forsøger at samle forskellige tal uden at trække det samme tal to gange.",
-        minutter: 20,
+        minutter: 15,
         category: "kortspil",
         rating: 5,
         player: ["to", "tre", "fire", "fem", "merefem"],
-        spillere: "2-8 per.",
+        spillere: "2-6 per.",
         image: "../billeder_spiloversigt/spil_flip_7.svg"
     },
     {
         id: 11,
         title: "The mind",
         description: "The Mind er et anderledes og samarbejdsbaseret kortspil, hvor man uden at tale sammen skal lægge sine kort i den rigtige rækkefølge fra lavest til højest.",
-        minutter: 20,
+        minutter: 30,
         category: "kortspil",
         rating: 5,
         player: ["to", "tre", "fire", "fem", "merefem"],
@@ -163,7 +163,7 @@ const products = [
         category: "quizspil",
         rating: 5,
         player: ["to", "tre", "fire", "fem", "merefem"],
-        spillere: "2-8 per.",
+        spillere: "2-6 per.",
         image: "../billeder_spiloversigt/spil_hitster.svg"
     },
     {
@@ -174,7 +174,7 @@ const products = [
         category: "selskabsspil",
         rating: 5,
         player: ["fire", "fem", "merefem"],
-        spillere: "4-8 per.",
+        spillere: "4-6 per.",
         image: "../billeder_spiloversigt/spil_hint.svg"
     },
     {
@@ -185,21 +185,20 @@ const products = [
         category: "selskabsspil",
         rating: 5,
         player: ["fire", "fem", "merefem"],
-        spillere: "4-8 per.",
+        spillere: "4-6 per.",
         image: "../billeder_spiloversigt/spil_codenames.svg"
     },
     {
         id: 18,
         title: "Tegn & Gæt",
         description: "Tegn & Gæt er et sjovt selskabsspil, hvor man skal tegne forskellige ord og få sine holdkammerater til at gætte, hvad man forestiller.",
-        minutter: 45,
+        minutter: 60,
         category: "selskabsspil",
         rating: 5,
         player: ["fire", "fem", "merefem"],
-        spillere: "4-8 per.",
+        spillere: "4-6 per.",
         image: "../billeder_spiloversigt/spil_tegn_og_gaet.svg"
     },
-   
     {
         id: 19,
         title: "Catan",

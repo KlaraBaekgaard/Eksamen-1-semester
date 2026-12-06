@@ -5,6 +5,7 @@ const vennerStandard = [
 ];
 
 const spilDetaljer = {
+    // ===== Partners (id 1) =====
     1: {
         bgg: "5,97",
         svaerhed: "Let",
@@ -27,6 +28,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== Bezzerwizzer (id 2) =====
     2: {
         spillere: "2-6",
         tid: "45 min",
@@ -49,6 +51,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== Matador (id 3) =====
     3: {
         spillere: "2-6",
         tid: "60+ min",
@@ -74,6 +77,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== Sequence (id 4) =====
     4: {
         spillere: "2-6",
         tid: "30 min",
@@ -97,6 +101,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== Alias (id 5) =====
     5: {
         spillere: "2-6",
         tid: "45 min",
@@ -120,6 +125,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== Spillekort (id 6) =====
     6: {
         spillere: "2-6",
         tid: "15 min",
@@ -133,6 +139,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== Terninger (id 7) =====
     7: {
         spillere: "2-6",
         tid: "15 min",
@@ -146,6 +153,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== UNO (id 8) =====
     8: {
         spillere: "2-6",
         tid: "15 min",
@@ -168,6 +176,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== Ligretto (id 9) =====
     9: {
         spillere: "2-4",
         tid: "15 min",
@@ -190,6 +199,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== Flip 7 (id 10) =====
     10: {
         spillere: "2-6",
         tid: "15 min",
@@ -212,6 +222,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== The Mind (id 11) =====
     11: {
         spillere: "2-6",
         tid: "30 min",
@@ -234,6 +245,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== Trivial Pursuit (id 12) =====
     12: {
         spillere: "2-6",
         tid: "60 min",
@@ -256,6 +268,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== Azul (id 13) =====
     13: {
         spillere: "2-4",
         tid: "30 min",
@@ -279,6 +292,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== Det dårlige selskab (id 14) =====
     14: {
         spillere: "3-6",
         tid: "45 min",
@@ -302,6 +316,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== Hitster (id 15) =====
     15: {
         spillere: "2-6",
         tid: "30 min",
@@ -324,6 +339,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== Hint (id 16) =====
     16: {
         spillere: "4-6",
         tid: "45 min",
@@ -347,6 +363,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== Codenames (id 17) =====
     17: {
         spillere: "4-6",
         tid: "30 min",
@@ -370,6 +387,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== Tegn & Gæt (id 18) =====
     18: {
         spillere: "4-6",
         tid: "60 min",
@@ -393,6 +411,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== Catan (id 19) =====
     19: {
         spillere: "3-4",
         tid: "60 min",
@@ -417,6 +436,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== Skak (id 20) =====
     20: {
         spillere: "2",
         tid: "30 min",
@@ -440,6 +460,7 @@ const spilDetaljer = {
         qr: ""
     },
 
+    // ===== Skip-Bo (id 21) =====
     21: {
         spillere: "2-6",
         tid: "30 min",
