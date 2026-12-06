@@ -199,19 +199,9 @@ const products = [
         spillere: "4-8 per.",
         image: "../billeder_spiloversigt/spil_tegn_og_gaet.svg"
     },
+   
     {
         id: 19,
-        title: "Risk",
-        description: "Risk er et strategisk brætspil, hvor man kæmper om verdensherredømmet ved at opbygge hære, erobre territorier og besejre sine modstandere.",
-        minutter: 90,
-        category: "strategispil",
-        rating: 5,
-        player: ["to", "tre", "fire", "fem", "merefem"],
-        spillere: "2-6 per.",
-        image: "../billeder_spiloversigt/spil_risk.svg"
-    },
-    {
-        id: 20,
         title: "Catan",
         description: "Catan er et strategisk brætspil, hvor man samler ressourcer, bygger veje og byer og konkurrerer om at udvikle den bedste bosættelse.",
         minutter: 60,
@@ -222,7 +212,7 @@ const products = [
         image: "../billeder_spiloversigt/spil_catan.svg"
     },
     {
-        id: 21,
+        id: 20,
         title: "Skak",
         description: "Skak er et klassisk strategisk brætspil for to personer, hvor man med forskellige brikker forsøger at sætte modstanderens konge skakmat.",
         minutter: 30,
@@ -231,5 +221,16 @@ const products = [
         player: ["to"],
         spillere: "2 per.",
         image: "../billeder_spiloversigt/spil_skak.svg"
+    },
+    {
+        id: 21,
+        title: "Skip-Bo",
+        description: "Skip-Bo er et sjovt kortspil, hvor man skal tænke strategisk for at komme tilbage til sin startposition.",
+        minutter: 30,
+        category: "kortspil",
+        rating: 5,
+        player: ["to"],
+        spillere: "2 per.",
+        image: "../billeder_spiloversigt/spil_skip_bo.svg"
     }
 ];

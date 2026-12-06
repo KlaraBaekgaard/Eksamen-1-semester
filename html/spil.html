@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Læs om spillet, se forberedelse og regler, og giv det din egen rating hos Spilhjørnet.">
+    <link rel="icon" type="image/svg+xml" href="../favicon/favicon_terning.svg">
+    <title>Spil – Spilhjørnet</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Jomhuria&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/spil.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="spil-topbar">
+            <a href="spiloversigt.html" class="tilbage" aria-label="Tilbage til spiloversigten">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 12H5" />
+                    <path d="M12 19l-7-7 7-7" />
+                </svg>
+            </a>
+
+            <button type="button" id="favorit-knap" class="favorit-knap" aria-pressed="false" aria-label="Gem som favorit">
+                <span class="hjerte" aria-hidden="true"></span>
+            </button>
+
+            <details class="menu">
+                <summary aria-label="Menu">☰</summary>
+                <nav aria-label="Hovedmenu">
+                    <ul>
+                        <li><a href="index.html">Forside</a></li>
+                        <li><a href="spiloversigt.html">Spiloversigt</a></li>
+                    </ul>
+                </nav>
+            </details>
+        </header>
+
+        <main>
+            <article id="spil-indhold" class="spil">
+                <img id="spil-billede" class="spil-billede" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+                <h1 id="spil-titel" class="spil-titel">Spilnavn</h1>
+
+                <ul class="spil-tags">
+                    <li class="kort-tag" id="tag-kategori">Kategori</li>
+                    <li class="kort-tag">
+                        <img src="../spilkort_ui/antal_spillere_ikon.svg" alt="Antal spillere:">
+                        <span id="tag-spillere">2-4</span>
+                    </li>
+                    <li class="kort-tag">
+                        <img src="../spilkort_ui/tid_ikon.svg" alt="Spilletid:">
+                        <span id="tag-tid">45 min</span>
+                    </li>
+                    <li class="kort-tag" id="tag-bgg" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
+                        </svg>
+                        <span>BGG: <span id="tag-bgg-vaerdi"></span></span>
+                    </li>
+                    <li class="kort-tag" id="tag-svaerhed" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="14" width="4" height="7" rx="1" />
+                            <rect x="10" y="9" width="4" height="12" rx="1" />
+                            <rect x="17" y="3" width="4" height="18" rx="1" />
+                        </svg>
+                        <span id="tag-svaerhed-tekst"></span>
+                    </li>
+                </ul>
+
+                <section class="min-rating" aria-label="Din egen rating">
+                    <p>Min rating:</p>
+                    <span class="min-stjerner" role="group" aria-label="Vælg din rating">
+                        <button type="button" class="stjerne-knap" data-vaerdi="1" aria-label="1 stjerne">☆</button>
+                        <button type="button" class="stjerne-knap" data-vaerdi="2" aria-label="2 stjerner">☆</button>
+                        <button type="button" class="stjerne-knap" data-vaerdi="3" aria-label="3 stjerner">☆</button>
+                        <button type="button" class="stjerne-knap" data-vaerdi="4" aria-label="4 stjerner">☆</button>
+                        <button type="button" class="stjerne-knap" data-vaerdi="5" aria-label="5 stjerner">☆</button>
+                    </span>
+                    <button type="button" id="venner-knap" class="chevron" aria-expanded="true" aria-controls="venner"
+                        aria-label="Skjul vennernes ratings">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M18 15l-6-6-6 6" />
+                        </svg>
+                    </button>
+                </section>
+
+                <section id="venner" class="venner" aria-labelledby="venner-titel">
+                    <h2 id="venner-titel">Mine venner:</h2>
+                    <ul id="venner-liste"></ul>
+                </section>
+
+                <section class="regler-boks" aria-label="Forberedelse og regler">
+                    <p id="beskrivelse" hidden></p>
+                    <section id="forberedelse-sektion" hidden>
+                        <h2>Forberedelse</h2>
+                        <ul id="forberedelse-liste"></ul>
+                    </section>
+                    <section id="regler-sektion" hidden>
+                        <h2>Regler</h2>
+                        <ul id="regler-liste"></ul>
+                    </section>
+                </section>
+
+                <section id="video-sektion" class="video-sektion" aria-labelledby="video-titel" hidden>
+                    <h2 id="video-titel">Video gennemgang</h2>
+                    <a id="video-link" href="#" target="_blank" rel="noopener">
+                        <img id="video-qr" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="QR-kode til videogennemgang">
+                    </a>
+                </section>
+            </article>
+
+            <p id="ikke-fundet" class="ikke-fundet" hidden>
+                Vi kunne ikke finde det spil. <a href="spiloversigt.html">Gå til spiloversigten</a>.
+            </p>
+        </main>
+
+        <footer class="site-footer">
+            <img src="../ikoner/terninge_design.svg" alt="" class="footer-divider">
+
+            <section class="footer-social">
+                <h2>Følg os på</h2>
+                <img src="../ikoner/some_knap.svg" alt="Sociale medier" class="footer-icon">
+            </section>
+
+            <section class="footer-kolonne">
+                <h2>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    Find os
+                </h2>
+                <address>
+                    Sønderhøj 30<br>
+                    8260 Aarhus
+                </address>
+            </section>
+
+            <section class="footer-kolonne">
+                <h2>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    Åbent
+                </h2>
+                <ul>
+                    <li>Man - ons 12-16</li>
+                    <li>Tor - fre 12-18</li>
+                </ul>
+            </section>
+
+            <section class="footer-kolonne">
+                <h2>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    Kontakt
+                </h2>
+                <address>
+                    72 28 60 00<br>
+                    Spilhjørnet@eaaa.dk
+                </address>
+            </section>
+
+            <p class="copyright"><small>&copy; Spilhjørnet ApS 2026 All rights reserved</small></p>
+        </footer>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/spildetaljer.js"></script>
+    <script src="../js/kort.js"></script>
+    <script src="../js/spil.js"></script>
+</body>
+
+</html>

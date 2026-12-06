@@ -1,0 +1,275 @@
+[hidden] {
+    display: none !important;
+}
+
+.spil-topbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 8px 0;
+}
+
+.tilbage {
+    margin-right: auto;
+    display: flex;
+    padding: 4px;
+    color: var(--sort);
+}
+
+.tilbage svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.menu {
+    position: relative;
+}
+
+.menu summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 1.8rem;
+    line-height: 1;
+    color: var(--sort);
+}
+
+.menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.menu nav {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 20;
+    min-width: 180px;
+    padding: 8px;
+    background-color: var(--hvid);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.menu ul {
+    list-style: none;
+}
+
+.menu a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: var(--font-kort);
+    color: var(--spilnavn);
+    text-decoration: none;
+}
+
+.menu a:hover {
+    background-color: var(--lyseblaa);
+}
+
+.spil {
+    max-width: 640px;
+    margin: 0 auto;
+    font-family: var(--font-tekst);
+    color: var(--sort);
+}
+
+.spil-billede {
+    display: block;
+    width: min(70%, 280px);
+    aspect-ratio: 1;
+    object-fit: contain;
+    margin: 8px auto 0;
+    box-shadow: var(--shadow);
+}
+
+.spil-titel {
+    font-family: var(--font-titel);
+    font-size: 4rem;
+    font-weight: normal;
+    letter-spacing: 4px;
+    line-height: 1.1;
+    text-align: center;
+    margin: 16px 0;
+}
+
+.spil-tags {
+    list-style: none;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 4px 12px;
+}
+
+.spil-tags .kort-tag {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0f2a3a;
+    background-color: #e1ecef;
+    border-radius: 999px;
+}
+
+.spil-tags .kort-tag img,
+.spil-tags .kort-tag svg {
+    width: 18px;
+    height: 18px;
+}
+
+.spil-tags .kort-tag svg {
+    fill: currentColor;
+}
+
+#tag-kategori {
+    text-transform: capitalize;
+}
+
+#tag-svaerhed[data-niveau="1"] rect:nth-child(n + 2),
+#tag-svaerhed[data-niveau="2"] rect:nth-child(n + 3) {
+    opacity: 0.3;
+}
+
+.min-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 16px;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.stjerne-knap {
+    padding: 0 1px;
+    background: none;
+    border: none;
+    font-size: 1.7rem;
+    line-height: 1;
+    color: #f39c12;
+    cursor: pointer;
+}
+
+.chevron {
+    margin-left: auto;
+    display: flex;
+    padding: 4px;
+    background: none;
+    border: none;
+    color: var(--sort);
+    cursor: pointer;
+}
+
+.chevron svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: var(--transition);
+}
+
+.chevron[aria-expanded="false"] svg {
+    transform: rotate(180deg);
+}
+
+.venner {
+    margin: 12px 8px 20px;
+    padding: 16px 20px;
+    background-color: var(--hvid);
+    border-radius: 20px;
+}
+
+.venner h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.venner ul {
+    list-style: none;
+}
+
+.venner li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+}
+
+.venner li span {
+    font-size: 1.4rem;
+    color: #f39c12;
+}
+
+.regler-boks {
+    margin: 0 4px 24px;
+    padding: 20px 22px;
+    border: 5px solid var(--footer-bg);
+    border-radius: 36px;
+}
+
+.regler-boks section + section {
+    margin-top: 16px;
+}
+
+.regler-boks h2 {
+    font-family: var(--font-titel);
+    font-size: 2.2rem;
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.regler-boks ul {
+    list-style: disc;
+    padding-left: 24px;
+}
+
+.regler-boks li,
+.regler-boks p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.video-sektion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px 24px;
+}
+
+.video-sektion h2 {
+    font-family: var(--font-titel);
+    font-size: 2.4rem;
+    font-weight: normal;
+}
+
+.video-sektion img {
+    display: block;
+    width: 80px;
+    height: 80px;
+}
+
+.ikke-fundet {
+    padding: 60px 0;
+    font-family: var(--font-tekst);
+    font-size: 1.3rem;
+    text-align: center;
+}

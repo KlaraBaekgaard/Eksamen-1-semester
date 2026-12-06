@@ -42,7 +42,7 @@ function lavKort(product) {
                 <img src="${product.image}" alt="${product.title}" class="kort-billede" loading="lazy">
                 <p class="kort-kategori">${product.category}</p>
                 <h3 class="kort-titel">
-                    <button type="button" class="kort-knap" data-id="${product.id}">${product.title}</button>
+                    <a href="spil.html?id=${product.id}" class="kort-knap">${product.title}</a>
                 </h3>
                 <footer class="kort-bund">
                     <ul class="kort-tags">
@@ -72,55 +72,16 @@ function visKort(container, liste, tomTekst) {
     container.innerHTML = liste.map(lavKort).join("");
 }
 
-
-const dialog = document.getElementById("product-dialog");
-const dialogImage = document.getElementById("dialog-image");
-const dialogTitle = document.getElementById("dialog-title");
-const dialogDescription = document.getElementById("dialog-description");
-const dialogMinutter = document.getElementById("dialog-minutter");
-const dialogCategory = document.getElementById("dialog-category");
-const dialogRating = document.getElementById("dialog-rating");
-
-function visSpilDialog(id) {
-    const product = products.find((p) => p.id === id);
-    if (!product) return;
-
-    dialogImage.src = product.image;
-    dialogImage.alt = product.title;
-    dialogTitle.textContent = product.title;
-    dialogDescription.textContent = product.description;
-    dialogMinutter.textContent = product.minutter + " minutter";
-    dialogCategory.textContent = product.category;
-    dialogRating.innerHTML = lavStjerner(product.rating);
-
-    dialog.showModal();
-}
-
-
-dialog.addEventListener("click", (e) => {
-    if (e.target === dialog) dialog.close();
-});
-
-
 document.addEventListener("click", (e) => {
-    const kortKnap = e.target.closest(".kort-knap");
-    if (kortKnap) {
-        visSpilDialog(Number(kortKnap.dataset.id));
-        return;
-    }
-
-    
     const hjerteKnap = e.target.closest(".favorit-knap");
     if (hjerteKnap) {
         const id = Number(hjerteKnap.dataset.id);
         const erFavorit = skiftFavorit(id);
 
-        
         document.querySelectorAll(`.favorit-knap[data-id="${id}"]`).forEach((knap) => {
             knap.setAttribute("aria-pressed", erFavorit);
         });
 
-        
         document.dispatchEvent(new CustomEvent("favoritterAendret"));
     }
 });
