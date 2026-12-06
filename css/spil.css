@@ -273,3 +273,9 @@
     font-size: 1.3rem;
     text-align: center;
 }
+
+.regler-boks li ul {
+    list-style: none;
+    padding-left: 16px;
+    margin-top: 4px;
+}

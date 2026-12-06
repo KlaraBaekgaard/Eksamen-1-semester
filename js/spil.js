@@ -19,6 +19,9 @@ const forberedelseSektion = document.getElementById("forberedelse-sektion");
 const forberedelseListe = document.getElementById("forberedelse-liste");
 const reglerSektion = document.getElementById("regler-sektion");
 const reglerListe = document.getElementById("regler-liste");
+const ideerSektion = document.getElementById("ideer-sektion");
+const ideerTitel = document.getElementById("ideer-titel");
+const ideerListe = document.getElementById("ideer-liste");
 const videoSektion = document.getElementById("video-sektion");
 const videoLink = document.getElementById("video-link");
 const videoQr = document.getElementById("video-qr");
@@ -58,8 +61,8 @@ function visSpil() {
     spilBillede.alt = spil.title;
     spilTitel.textContent = spil.title;
     tagKategori.textContent = spil.category;
-    tagSpillere.textContent = spil.spillere.replace(" per.", "");
-    tagTid.textContent = `${spil.minutter} min`;
+    tagSpillere.textContent = d.spillere || spil.spillere.replace(" per.", "");
+    tagTid.textContent = d.tid || `${spil.minutter} min`;
 
     if (d.bgg) {
         tagBggVaerdi.textContent = d.bgg;
@@ -114,10 +117,15 @@ function visSpil() {
         vennerKnap.setAttribute("aria-expanded", !vennerSektion.hidden);
     });
 
-    fyldListe(forberedelseSektion, forberedelseListe, d.forberedelse);
+   fyldListe(forberedelseSektion, forberedelseListe, d.forberedelse);
     fyldListe(reglerSektion, reglerListe, d.regler);
 
-    if (forberedelseSektion.hidden && reglerSektion.hidden) {
+    if (d.ideer) {
+        ideerTitel.textContent = d.ideer.titel;
+        fyldListe(ideerSektion, ideerListe, d.ideer.punkter);
+    }
+
+    if (forberedelseSektion.hidden && reglerSektion.hidden && ideerSektion.hidden) {
         beskrivelse.textContent = spil.description;
         beskrivelse.hidden = false;
     }

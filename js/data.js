@@ -225,12 +225,12 @@ const products = [
     {
         id: 21,
         title: "Skip-Bo",
-        description: "Skip-Bo er et sjovt kortspil, hvor man skal tænke strategisk for at komme tilbage til sin startposition.",
+        description: "Skip-Bo er et kortspil, hvor man bygger bunker i rækkefølge fra 1 til 12 og forsøger at blive først til at tømme sin egen bunke.",
         minutter: 30,
         category: "kortspil",
-        rating: 5,
-        player: ["to"],
-        spillere: "2 per.",
+        rating: 4,
+        player: ["to", "tre", "fire", "fem", "merefem"],
+        spillere: "2-6 per.",
         image: "../billeder_spiloversigt/spil_skip_bo.svg"
     }
 ];
