@@ -891,3 +891,69 @@ dialog::backdrop {
 .search-container .filter-button {
     flex: 0 0 auto;
 }
+
+
+details.menu {
+    position: relative;
+}
+
+details.menu summary svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+details.menu nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 50;
+    width: min(300px, 85vw);
+    min-width: 0;
+    padding: 12px 0 14px;
+    background-color: #cddfe6;
+    border: 1px solid #c3d3da;
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+}
+
+details.menu .menu-divider {
+    display: block;
+    width: calc(100% - 24px);
+    height: 20px;
+    object-fit: cover;
+    object-position: center;
+    margin: 0 auto;
+}
+
+details.menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 16px 0 16px 36px;
+}
+
+details.menu li + li {
+    margin-top: 8px;
+}
+
+details.menu a {
+    display: inline-block;
+    padding: 8px 0;
+    font-family: var(--font-titel);
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--sort);
+    text-decoration: none;
+    background: none;
+    border-radius: 0;
+}
+
+details.menu a:hover,
+details.menu a:focus-visible {
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
