@@ -162,7 +162,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 12px 25px;
+    padding: 15px 32px;
     font-size: 1rem;
     font-family: var(--font-tekst);
     background-color: var(--filtreringsknap_bg);
@@ -840,4 +840,54 @@ dialog::backdrop {
 .side-logo a:focus-visible {
     outline: 3px solid #0f2a3a;
     outline-offset: 4px;
+}
+
+
+.search-container {
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.search-pille {
+    flex: 0 0 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 22px;
+    background-color: var(--filtreringsknap_bg);
+    border-radius: 999px;
+}
+
+.search-pille:focus-within {
+    outline: 2px solid var(--spilhjørnet);
+    outline-offset: 2px;
+}
+
+.search-pille img {
+    width: 20px;
+    height: 20px;
+}
+
+.search-pille .search-input {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+    background: none;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    font-family: var(--font-kort);
+    font-size: 1rem;
+    color: var(--spilnavn);
+}
+
+.search-container .predefined-select {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.search-container .filter-button {
+    flex: 0 0 auto;
 }
