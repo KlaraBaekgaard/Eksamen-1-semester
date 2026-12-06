@@ -810,3 +810,34 @@ dialog::backdrop {
     outline: 3px solid #0f2a3a;
     outline-offset: 3px;
 }
+
+.side-logo {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    margin: 0 0 20px;
+}
+
+.side-logo img {
+    display: block;
+    width: min(80%, 320px);
+    height: auto;
+}
+
+.hero-titel img {
+    display: block;
+    margin: 0 auto;
+    width: clamp(240px, 70vw, 440px);
+    height: auto;
+}
+
+
+.side-logo a {
+    display: block;
+    border-radius: 8px;
+}
+
+.side-logo a:focus-visible {
+    outline: 3px solid #0f2a3a;
+    outline-offset: 4px;
+}
