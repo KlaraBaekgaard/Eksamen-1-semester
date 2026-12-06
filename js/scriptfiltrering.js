@@ -3,10 +3,7 @@
 
 const searchInput = document.getElementById("search-input");
 const sortSelect = document.getElementById("predefined-search");
-const filterForm = document.getElementById("filter-form");
-const minMinutterInput = document.getElementById("min-minutter"); 
-const maxMinutterInput = document.getElementById("max-minutter"); 
-
+const filterForm = document.getElementById("filter-form")
 
 
 const tidsIntervaller = {
@@ -43,10 +40,6 @@ function filtrerProdukter() {
     const kategorier = valgteVaerdier("category");
     const tider = valgteVaerdier("minutter");
     const spillere = valgteVaerdier("player").map(Number);
-    const minRating =
-        Number(document.querySelector('input[name="rating"]:checked')?.value) || 0;
-    const minMinutter = parseFloat(minMinutterInput.value); 
-    const maxMinutter = parseFloat(maxMinutterInput.value); 
 
     
     const resultat = products.filter((p) => {
@@ -72,20 +65,12 @@ function filtrerProdukter() {
             spillere.length === 0 ||
             spillere.some((antal) => antal >= minSpillere && antal <= maxSpillere);
 
-        const matcherRating = p.rating >= minRating;
-
-        
-        const matcherMin = isNaN(minMinutter) || p.minutter >= minMinutter;
-        const matcherMax = isNaN(maxMinutter) || p.minutter <= maxMinutter;
 
         return (
             matcherSoeg &&
             matcherKategori &&
             matcherTid &&
-            matcherSpillere &&
-            matcherRating &&
-            matcherMin &&
-            matcherMax
+            matcherSpillere
         );
     });
 

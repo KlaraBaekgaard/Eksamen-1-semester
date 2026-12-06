@@ -267,7 +267,7 @@ body {
     font-weight: normal;
     margin-bottom: 10px;
     color: var(--spilhjørnet);
-    font-size: 1.3rem;
+    font-size: 2rem;
 }
 
 
@@ -282,6 +282,7 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
+    font-size: 1.6rem;
     cursor: pointer;
     padding: 8px 12px;
     border-radius: var(--border-radius);
@@ -296,27 +297,6 @@ body {
     width: 18px;
     height: 18px;
     cursor: pointer;
-}
-
-
-.minutter-range {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.minutter-input {
-    padding: 10px 15px;
-    border: 1px solid var(--læs_mere_knap);
-    border-radius: 20px;
-    font-size: 1.1rem;
-    width: 100%;
-    transition: var(--transition);
-}
-
-.minutter-separator {
-    color: var(--dark-gray);
-    font-weight: bold;
 }
 
 
