@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Se de spil, du har markeret med et hjerte hos Spilhjørnet.">
+    <link rel="icon" type="image/svg+xml" href="../favicon/ny_favicon.svg">
+    <title>Dine favoritter – Spilhjørnet</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Jomhuria&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/favoritter.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="fav-topbar">
+            <a href="index.html" class="fav-tilbage" aria-label="Tilbage til forsiden">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 12H5" />
+                    <path d="M12 19l-7-7 7-7" />
+                </svg>
+            </a>
+
+            <search class="fav-soeg">
+                <form action="spiloversigt.html" method="get" role="search">
+                    <button type="submit" aria-label="Søg">
+                        <img src="../ikoner/search_knap.svg" alt="">
+                    </button>
+                    <input type="search" name="soeg" placeholder="Søg efter spil" aria-label="Søg efter spil">
+                </form>
+            </search>
+
+            <a href="favoritter.html" class="fav-hjerte" aria-label="Favoritter" aria-current="page"></a>
+
+            <details class="menu">
+                <summary aria-label="Menu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 6h18M3 12h18M3 18h18" />
+                    </svg>
+                </summary>
+                <nav aria-label="Hovedmenu">
+                    <img src="../ikoner/terninge_design.svg" alt="" class="menu-divider">
+                    <ul>
+                        <li><a href="index.html">Forside</a></li>
+                        <li><a href="spiloversigt.html">Spiloversigt</a></li>
+                        <li><a href="favoritter.html">Favoritter</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="#">Profil</a></li>
+                    </ul>
+                    <img src="../ikoner/terninge_design.svg" alt="" class="menu-divider">
+                </nav>
+            </details>
+        </header>
+
+        <main>
+            <h1 class="fav-titel">Dine favoritter</h1>
+            <ul id="favoritter-liste" class="products-container kort-liste"></ul>
+        </main>
+
+        <footer class="site-footer">
+            <img src="../ikoner/terninge_design.svg" alt="" class="footer-divider">
+
+            <section class="footer-social">
+                <h2>Følg os på</h2>
+                <img src="../ikoner/some_knap.svg" alt="Sociale medier" class="footer-icon">
+            </section>
+
+            <section class="footer-kolonne">
+                <h2>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    Find os
+                </h2>
+                <address>
+                    Sønderhøj 30<br>
+                    8260 Aarhus
+                </address>
+            </section>
+
+            <section class="footer-kolonne">
+                <h2>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    Åbent
+                </h2>
+                <ul>
+                    <li>Man - ons 12-16</li>
+                    <li>Tor - fre 12-18</li>
+                </ul>
+            </section>
+
+            <section class="footer-kolonne">
+                <h2>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    Kontakt
+                </h2>
+                <address>
+                    72 28 60 00<br>
+                    Spilhjørnet@eaaa.dk
+                </address>
+            </section>
+
+            <p class="copyright"><small>&copy; Spilhjørnet ApS 2026 All rights reserved</small></p>
+        </footer>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/kort.js"></script>
+    <script src="../js/favoritter.js"></script>
+</body>
+
+</html>
