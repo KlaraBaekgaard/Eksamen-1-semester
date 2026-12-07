@@ -255,10 +255,10 @@
     bottom: 16px;
     transform: translateX(-50%);
     width: min(90%, 360px);
-    background-color: #d3e3ea;
-    border: 1px solid #b9cdd5;
+    background-color: var(--attributter);
+    border: 1px solid var(--knapper);
     border-radius: 30px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 42, 66, 0.2);
     z-index: 500;
 }
 
@@ -312,9 +312,16 @@
 }
 
 .topbar-profil img {
+    display: none;
+}
+
+.topbar-profil::before {
+    content: "";
     width: 30px;
     height: 30px;
-    filter: brightness(0);
+    background-color: var(--moerkeblaa);
+    -webkit-mask: url("../ikoner/ny_nav_profil.svg") center / contain no-repeat;
+    mask: url("../ikoner/ny_nav_profil.svg") center / contain no-repeat;
 }
 
 .topbar .menu summary {
@@ -358,15 +365,15 @@
     white-space: nowrap;
     font-family: var(--font-tekst);
     font-size: 1rem;
-    color: #0f2a3a;
+    color: var(--moerkeblaa);
     text-decoration: none;
-    background-color: #e1ecef;
+    background-color: var(--attributter);
     border-radius: 999px;
 }
 
 .kategorier a:hover,
 .kategorier a:focus-visible {
-    background-color: #cfe0e5;
+    background-color: var(--knapper);
 }
 
 .kategorier li:first-child {

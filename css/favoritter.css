@@ -78,7 +78,7 @@
     content: "";
     width: 34px;
     height: 34px;
-    background-color: #7b97a5;
+    background-color: var(--knapper);
     -webkit-mask: url("../ikoner/nav_favoritter_liket.svg") center / contain no-repeat;
     mask: url("../ikoner/nav_favoritter_liket.svg") center / contain no-repeat;
 }
