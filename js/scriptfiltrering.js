@@ -105,3 +105,13 @@ if (soegFraForside) {
     searchInput.value = soegFraForside;
     filtrerProdukter();
 }
+
+const kategoriFraAdresse = new URLSearchParams(location.search).get("kategori");
+
+if (kategoriFraAdresse) {
+    const felt = document.querySelector(`input[name="category"][value="${kategoriFraAdresse}"]`);
+    if (felt) {
+        felt.checked = true;
+        filtrerProdukter();
+    }
+}
