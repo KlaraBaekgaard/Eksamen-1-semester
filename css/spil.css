@@ -192,9 +192,10 @@
 }
 
 .venner h2 {
-    font-size: 1.5rem;
-    font-weight: 600;
-    letter-spacing: 2px;
+    font-family: var(--font-titel);
+    font-size: 2.2rem;
+    font-weight: normal;
+    letter-spacing: 1px;
     text-align: center;
     margin-bottom: 12px;
 }
