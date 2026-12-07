@@ -385,3 +385,8 @@
 .kategorier li:last-child {
     margin-right: auto;
 }
+
+body .dice-divider {
+    margin-top: 48px;
+    margin-bottom: 48px;
+}
