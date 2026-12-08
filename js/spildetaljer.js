@@ -1,8 +1,16 @@
+// -------------- Ekstra oplysninger til spilsiden (spil.html) -----------------
+// data.js har det, der står på kortene. Her ligger det, der kun vises på spilsiden:
+// BGG-rating, sværhedsgrad, venners ratings, forberedelse, regler, ideer og video.
+
+// Samme tre venner bruges på alle spil (de er opdigtede, da der ikke er rigtige brugere)
 const vennerStandard = [
     { navn: "Sofie", rating: 4 },
     { navn: "Mikkel", rating: 5 },
     { navn: "Emilie", rating: 2 }
 ];
+
+// Et objekt hvor nøglen er spillets id fra data.js. spilDetaljer[3] giver fx Matadors detaljer.
+// Felter der mangler, bliver bare ikke vist (eller spil.js bruger værdien fra data.js i stedet).
 
 const spilDetaljer = {
     // ===== Partners (id 1) =====
@@ -24,8 +32,8 @@ const spilDetaljer = {
             "Du og din makker skal hjælpe hinanden med at få alle jeres 8 brikker i mål.",
             "I vinder sammen, når alle jeres brikker er kommet i mål."
         ],
-        video: "",
-        qr: ""
+        video: "",   // link til videogennemgang – tomt indtil der er en video
+        qr: ""       // sti til QR-kode-billede – tomt betyder at standard-QR'en i HTML'en bruges
     },
 
     // ===== Bezzerwizzer (id 2) =====
@@ -126,6 +134,7 @@ const spilDetaljer = {
     },
 
     // ===== Spillekort (id 6) =====
+    // Spillekort og terninger har ikke faste regler, så de har "ideer" i stedet for forberedelse og regler
     6: {
         spillere: "2-6",
         tid: "15 min",

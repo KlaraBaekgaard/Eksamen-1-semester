@@ -1,3 +1,7 @@
+// -------------- Javascript til spilsiden (spil.html) -----------------
+// Finder spillet ud fra id'et i URL'en og fylder siden ud med data fra data.js og spildetaljer.js.
+
+// Henter alle de HTML-elementer, der skal fyldes ud, så de kun skal findes én gang
 const spilIndhold = document.getElementById("spil-indhold");
 const ikkeFundet = document.getElementById("ikke-fundet");
 const spilBillede = document.getElementById("spil-billede");
@@ -26,10 +30,13 @@ const videoSektion = document.getElementById("video-sektion");
 const videoLink = document.getElementById("video-link");
 const videoQr = document.getElementById("video-qr");
 
+// Laver en tekst med fyldte og tomme stjerner, fx 3 → "★★★☆☆"
 function stjerneTekst(antal) {
     return "★".repeat(antal) + "☆".repeat(5 - antal);
 }
 
+// Henter brugerens egne ratings fra localStorage, fx { 3: 4, 8: 5 } (spil-id: antal stjerner).
+// try/catch: hvis det gemte er ødelagt, får vi et tomt objekt i stedet for en fejl
 function hentMinRatings() {
     try {
         return JSON.parse(localStorage.getItem("minRatings")) || {};
@@ -38,6 +45,7 @@ function hentMinRatings() {
     }
 }
 
+// Laver et <li> for hvert punkt og viser sektionen. Er der ingen punkter, forbliver sektionen skjult
 function fyldListe(sektion, liste, punkter) {
     if (!punkter || punkter.length === 0) return;
     liste.innerHTML = punkter.map((punkt) => `<li>${punkt}</li>`).join("");
@@ -45,17 +53,21 @@ function fyldListe(sektion, liste, punkter) {
 }
 
 function visSpil() {
+    // Læser id'et fra URL'en (spil.html?id=3 → 3) og finder spillet i data.js
     const id = Number(new URLSearchParams(location.search).get("id"));
     const spil = products.find((p) => p.id === id);
 
+    // Findes spillet ikke, skjules indholdet og fejlbeskeden vises
     if (!spil) {
         spilIndhold.hidden = true;
         ikkeFundet.hidden = false;
         return;
     }
 
+    // Spillets ekstra detaljer. "|| {}" giver et tomt objekt, hvis spillet ingen detaljer har
     const d = spilDetaljer[id] || {};
 
+    // Fylder titel, billede og tags ud. Findes en værdi i spildetaljer, bruges den – ellers den fra data.js
     document.title = `${spil.title} – Spilhjørnet`;
     spilBillede.src = spil.image;
     spilBillede.alt = spil.title;
@@ -64,11 +76,13 @@ function visSpil() {
     tagSpillere.textContent = d.spillere || spil.spillere.replace(" per.", "");
     tagTid.textContent = d.tid || `${spil.minutter} min`;
 
+    // BGG-tagget vises kun, hvis spillet har en BGG-rating
     if (d.bgg) {
         tagBggVaerdi.textContent = d.bgg;
         tagBgg.hidden = false;
     }
 
+    // Sværhedsgraden laves om til et tal (1-3), som CSS bruger til at gøre søjlerne svage
     if (d.svaerhed) {
     const niveauer = { "let": 1, "middel": 2, "svær": 3 };
     tagSvaerhedTekst.textContent = d.svaerhed;
@@ -76,10 +90,12 @@ function visSpil() {
     tagSvaerhed.hidden = false;
 }
 
+    // Gør hjerte-knappen klar. Klik på den håndteres i kort.js (via data-id)
     favoritKnap.dataset.id = id;
     favoritKnap.setAttribute("aria-label", `Gem ${spil.title} som favorit`);
     favoritKnap.setAttribute("aria-pressed", hentListe("favoritter").includes(id));
 
+    // Fylder stjernerne ud: alle stjerner op til den valgte rating bliver fyldte
     function visMinRating() {
         const rating = hentMinRatings()[id] || 0;
         stjerneKnapper.forEach((knap) => {
@@ -87,6 +103,7 @@ function visSpil() {
         });
     }
 
+    // Klik på en stjerne gemmer ratingen. Klikker man på den samme igen, nulstilles den (0)
     stjerneKnapper.forEach((knap) => {
         knap.addEventListener("click", () => {
             const valgt = Number(knap.dataset.vaerdi);
@@ -98,6 +115,7 @@ function visSpil() {
     });
     visMinRating();
 
+    // Laver listen med vennernes ratings – eller skjuler både listen og pil-knappen, hvis der ingen venner er
     if (d.venner && d.venner.length > 0) {
         vennerListe.innerHTML = d.venner
             .map(
@@ -112,6 +130,7 @@ function visSpil() {
         vennerKnap.hidden = true;
     }
 
+    // Pil-knappen viser/skjuler vennerne og opdaterer aria-attributterne til skærmlæsere
     vennerKnap.addEventListener("click", () => {
         vennerSektion.hidden = !vennerSektion.hidden;
         vennerKnap.setAttribute("aria-expanded", !vennerSektion.hidden);
@@ -121,6 +140,7 @@ function visSpil() {
         );
     });
 
+    // Fylder forberedelse, regler og ideer ud (kun dem spillet har)
    fyldListe(forberedelseSektion, forberedelseListe, d.forberedelse);
     fyldListe(reglerSektion, reglerListe, d.regler);
 
@@ -129,11 +149,13 @@ function visSpil() {
         fyldListe(ideerSektion, ideerListe, d.ideer.punkter);
     }
 
+    // Har spillet hverken forberedelse, regler eller ideer, vises den korte beskrivelse fra data.js i stedet
     if (forberedelseSektion.hidden && reglerSektion.hidden && ideerSektion.hidden) {
         beskrivelse.textContent = spil.description;
         beskrivelse.hidden = false;
     }
 
+    // Udskifter QR-kode og videolink, hvis spillet har sine egne
     if (d.qr) {
         videoQr.src = d.qr;
     }
@@ -143,4 +165,5 @@ function visSpil() {
     }
 }
 
+// Kører funktionen, når siden indlæses
 visSpil();
