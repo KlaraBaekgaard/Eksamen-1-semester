@@ -8,15 +8,19 @@
     <link rel="icon" type="image/svg+xml" href="../favicon/ny_favicon.svg">
     <title>Spilhjørnet – Forside</title>
 
+    <!-- Henter skrifttyperne Jomhuria og Josefin Sans fra Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jomhuria&family=Josefin+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Fælles styling for hele sitet + styling kun til forsiden -->
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/forside.css">
 </head>
 
 <body class="forside">
     <div class="container">
+         <!-- Topbar: logo, profil-ikon og burgermenu -->
          <header class="topbar">
             <a href="index.html" class="topbar-logo">
                 <img src="../logo/ny_logoo.svg" alt="Spilhjørnet – forside">
@@ -26,6 +30,7 @@
                 <img src="../ikoner/nav_profil.svg" alt="">
             </a>
 
+            <!-- Burgermenu: <details> åbner og lukker menuen uden JavaScript -->
             <details class="menu">
                 <summary aria-label="Menu">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -46,9 +51,11 @@
             </details>
         </header>
 
+        <!-- Hero: stort billede, søgefelt og kategori-knapper -->
         <section class="forside-hero" aria-label="Find et spil">
             <img src="../billeder_forside/hero.svg" alt="Fire venner griner og spiller skak ved et bord" class="forside-billede">
 
+            <!-- Søgefelt: sender søgeordet til spiloversigten som ?soeg=... i URL'en -->
             <form class="soeg-pille" action="spiloversigt.html" method="get" role="search">
                 <button type="submit" class="soeg-knap" aria-label="Søg">
                     <img src="../ikoner/search_knap.svg" alt="">
@@ -56,6 +63,7 @@
                 <input type="search" name="soeg" class="soeg-felt" placeholder="Søg efter spil" aria-label="Søg efter spil">
             </form>
 
+            <!-- Kategori-links: ?kategori=... i URL'en fortæller spiloversigten hvad der skal filtreres på -->
             <nav class="kategorier" aria-label="Spilkategorier">
                 <ul>
                     <li><a href="spiloversigt.html">Alle spil</a></li>
@@ -68,24 +76,30 @@
             </nav>
         </section>
 
+        <!-- terninge divider -->
         <img src="../ikoner/terninge_design.svg" alt="" class="dice-divider">
 
         <main>
+            <!-- Usynlig overskrift (class="skjult") så skærmlæsere stadig får en h1 -->
             <h1 class="skjult">Spilhjørnet – find og læs om spil</h1>
+
+            <!-- Favoritter: forside.js fylder listen med spilkort -->
             <section class="sektion" id="favoritter" aria-labelledby="favoritter-titel">
                 <h2>Dine favoritter:</h2>
                 <ul id="favoritter-liste" class="karrusel kort-liste"></ul>
             </section>
 
+            <!-- Events: billedrække der kører i ring -->
             <section class="events" aria-label="Events">
                 <ul class="foto-raekke">
-                    
+                    <!-- De fire rigtige billeder -->
                     <li><img src="../billeder_forside/event_1.svg" alt="Gæster spiller brætspil i caféen"></li>
                     <li><img src="../billeder_forside/event_2.svg" alt="Nærbillede af et spil i gang"></li>
                     <li><img src="../billeder_forside/event_3.svg" alt="Beskriv, hvad billede 3 viser"></li>
                     <li><img src="../billeder_forside/event_4.svg" alt="Beskriv, hvad billede 4 viser"></li>
 
-                    
+                    <!-- Kopier af de samme billeder, så animationen kan køre uden hul.
+                         aria-hidden="true" skjuler dem for skærmlæsere, så de ikke læses op to gange -->
                     <li aria-hidden="true"><img src="../billeder_forside/event_1.svg" alt=""></li>
                     <li aria-hidden="true"><img src="../billeder_forside/event_2.svg" alt=""></li>
                     <li aria-hidden="true"><img src="../billeder_forside/event_3.svg" alt=""></li>
@@ -96,11 +110,13 @@
 
             <img src="../ikoner/terninge_design.svg" alt="" class="dice-divider">
 
+            <!-- Anbefalede spil: fyldes af forside.js -->
             <section class="sektion" aria-labelledby="anbefalet-titel">
                 <h2 id="anbefalet-titel">Anbefalet til dig</h2>
                 <ul id="anbefalet-liste" class="karrusel kort-liste"></ul>
             </section>
 
+            <!-- Senest spillede spil: fyldes af forside.js -->
             <section class="sektion" aria-labelledby="sidst-titel">
                 <h2 id="sidst-titel">Du spillede sidst:</h2>
                 <ul id="sidst-liste" class="karrusel kort-liste"></ul>
@@ -109,6 +125,7 @@
 
             <img src="../ikoner/terninge_design.svg" alt="" class="dice-divider">
 
+            <!-- Åbningstider: ét kort pr. dag. <time datetime> giver datoen i et format computere kan læse -->
             <section class="sektion sektion-midt" aria-labelledby="aabningstider-titel">
                 <h2 id="aabningstider-titel">Åbningstider:</h2>
                 <ul class="karrusel aabningstider">
@@ -153,6 +170,7 @@
         </main>
 
 
+            <!-- Footer: sociale medier, adresse, åbningstider og kontakt -->
             <footer class="site-footer">
                 <img src="../ikoner/terninge_design.svg" alt="" class="footer-divider">
 
@@ -163,6 +181,7 @@
 
                 <section class="footer-kolonne">
                     <h2>
+                        <!-- Lokations-ikon -->
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                             <circle cx="12" cy="10" r="3"/>
@@ -177,6 +196,7 @@
 
                 <section class="footer-kolonne">
                     <h2>
+                        <!-- Ur-ikon -->
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="12" cy="12" r="10"/>
                             <polyline points="12 6 12 12 16 14"/>
@@ -191,6 +211,7 @@
 
                 <section class="footer-kolonne">
                     <h2>
+                        <!-- Telefon-ikon -->
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                         </svg>
@@ -206,7 +227,7 @@
                 </footer>
     </div>
 
-    
+    <!-- Tabbar: navigationen i bunden af skærmen på mobil -->
     <nav class="tabbar" aria-label="Hovednavigation">
         <ul>
             <li><a href="spiloversigt.html"><img src="../ikoner/ny_nav_spil.svg" alt="Spil"></a></li>
@@ -216,6 +237,8 @@
         </ul>
     </nav>
 
+    <!-- Scripts indlæses nederst, så HTML'en er klar først.
+         Rækkefølgen betyder noget: data.js (spillene) → kort.js (laver kort) → forside.js (bruger begge) -->
     <script src="../js/data.js"></script>
     <script src="../js/kort.js"></script>
     <script src="../js/forside.js"></script>

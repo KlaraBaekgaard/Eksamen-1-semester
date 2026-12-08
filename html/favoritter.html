@@ -8,16 +8,21 @@
     <link rel="icon" type="image/svg+xml" href="../favicon/ny_favicon.svg">
     <title>Dine favoritter – Spilhjørnet</title>
 
+    <!-- Henter skrifttyperne Jomhuria og Josefin Sans fra Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jomhuria&family=Josefin+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Fælles styling for hele sitet + styling kun til favoritsiden -->
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/favoritter.css">
 </head>
 
 <body>
     <div class="container">
+        <!-- Topbar: tilbage-pil, søgefelt, hjerte-ikon og burgermenu -->
         <header class="fav-topbar">
+            <!-- Tilbage-pil (tegnet som SVG) der fører til forsiden -->
             <a href="index.html" class="fav-tilbage" aria-label="Tilbage til forsiden">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M19 12H5" />
@@ -25,6 +30,7 @@
                 </svg>
             </a>
 
+            <!-- Søgefelt: sender søgeordet til spiloversigten som ?soeg=... i URL'en -->
             <search class="fav-soeg">
                 <form action="spiloversigt.html" method="get" role="search">
                     <button type="submit" aria-label="Søg">
@@ -34,8 +40,10 @@
                 </form>
             </search>
 
+            <!-- Hjerte-ikon. aria-current="page" fortæller at vi allerede er på favoritsiden -->
             <a href="favoritter.html" class="fav-hjerte" aria-label="Favoritter" aria-current="page"></a>
 
+            <!-- Burgermenu: <details> åbner og lukker menuen uden JavaScript -->
             <details class="menu">
                 <summary aria-label="Menu">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -58,9 +66,11 @@
 
         <main>
             <h1 class="fav-titel">Dine favoritter</h1>
+            <!-- Tom liste: favoritter.js fylder den med spilkort for de spil, brugeren har givet et hjerte -->
             <ul id="favoritter-liste" class="products-container kort-liste"></ul>
         </main>
 
+        <!-- Footer: sociale medier, adresse, åbningstider og kontakt -->
         <footer class="site-footer">
             <img src="../ikoner/terninge_design.svg" alt="" class="footer-divider">
 
@@ -71,6 +81,7 @@
 
             <section class="footer-kolonne">
                 <h2>
+                    <!-- Lokations-ikon -->
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                         <circle cx="12" cy="10" r="3" />
@@ -85,6 +96,7 @@
 
             <section class="footer-kolonne">
                 <h2>
+                    <!-- Ur-ikon -->
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="12" cy="12" r="10" />
                         <polyline points="12 6 12 12 16 14" />
@@ -99,6 +111,7 @@
 
             <section class="footer-kolonne">
                 <h2>
+                    <!-- Telefon-ikon -->
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                     </svg>
@@ -114,6 +127,8 @@
         </footer>
     </div>
 
+    <!-- Scripts indlæses nederst, så HTML'en er klar først.
+         Rækkefølgen betyder noget: data.js (spillene) → kort.js (laver kort) → favoritter.js (bruger begge) -->
     <script src="../js/data.js"></script>
     <script src="../js/kort.js"></script>
     <script src="../js/favoritter.js"></script>

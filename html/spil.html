@@ -8,15 +8,19 @@
     <link rel="icon" type="image/svg+xml" href="../favicon/ny_favicon.svg">
     <title>Spil – Spilhjørnet</title>
 
+    <!-- Henter skrifttyperne Jomhuria og Josefin Sans fra Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jomhuria&family=Josefin+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Fælles styling for hele sitet + styling kun til spilsiden -->
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/spil.css">
 </head>
 
 <body>
     <div class="container">
+        <!-- Topbar: tilbage-pil, favorit-hjerte og burgermenu -->
         <header class="spil-topbar">
             <a href="spiloversigt.html" class="tilbage" aria-label="Tilbage til spiloversigten">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -25,10 +29,12 @@
                 </svg>
             </a>
 
+            <!-- Favorit-knap: aria-pressed skifter mellem "false" og "true" (via JS), når man trykker på hjertet -->
             <button type="button" id="favorit-knap" class="favorit-knap" aria-pressed="false" aria-label="Gem som favorit">
                 <span class="hjerte" aria-hidden="true"></span>
             </button>
 
+            <!-- Burgermenu: <details> åbner og lukker menuen uden JavaScript -->
             <details class="menu">
                 <summary aria-label="Menu">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -50,10 +56,13 @@
         </header>
 
         <main>
+            <!-- Én skabelon til alle spil: spil.js udskifter billede, titel, tags og tekst ud fra hvilket spil der er valgt -->
             <article id="spil-indhold" class="spil">
+                <!-- src er et usynligt 1x1-pixel billede, som JS erstatter med det rigtige spilbillede -->
                 <img id="spil-billede" class="spil-billede" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
                 <h1 id="spil-titel" class="spil-titel">Spilnavn</h1>
 
+                <!-- Tags med kategori, antal spillere, spilletid, BGG-rating og sværhedsgrad -->
                 <ul class="spil-tags">
                     <li class="kort-tag" id="tag-kategori">Kategori</li>
                     <li class="kort-tag">
@@ -64,6 +73,7 @@
                         <img src="../spilkort_ui/tid_ikon.svg" alt="Spilletid:">
                         <span id="tag-tid">45 min</span>
                     </li>
+                    <!-- hidden: disse to tags vises kun, hvis spillet har data til dem -->
                     <li class="kort-tag" id="tag-bgg" hidden>
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
@@ -80,6 +90,7 @@
                     </li>
                 </ul>
 
+                <!-- Egen rating: fem stjerne-knapper. data-vaerdi fortæller JS hvor mange stjerner der er valgt -->
                 <section class="min-rating" aria-label="Din egen rating">
                     <p>Min rating:</p>
                     <span class="min-stjerner" role="group" aria-label="Vælg din rating">
@@ -89,6 +100,7 @@
                         <button type="button" class="stjerne-knap" data-vaerdi="4" aria-label="4 stjerner">☆</button>
                         <button type="button" class="stjerne-knap" data-vaerdi="5" aria-label="5 stjerner">☆</button>
                     </span>
+                    <!-- Pil-knap der viser/skjuler vennernes ratings. aria-expanded fortæller om den er åben -->
                     <button type="button" id="venner-knap" class="chevron" aria-expanded="false" aria-controls="venner"
                         aria-label="Vis vennernes ratings">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -97,11 +109,13 @@
                     </button>
                 </section>
 
+                <!-- Vennernes ratings: skjult indtil pil-knappen trykkes -->
                 <section id="venner" class="venner" aria-labelledby="venner-titel" hidden>
                     <h2 id="venner-titel">Mine venner:</h2>
                     <ul id="venner-liste"></ul>
                 </section>
 
+                <!-- Beskrivelse, forberedelse, regler og ideer. Alle starter skjult og vises af JS, hvis spillet har indholdet -->
                 <section class="regler-boks" aria-label="Forberedelse og regler">
                     <p id="beskrivelse" hidden></p>
                     <section id="forberedelse-sektion" hidden>
@@ -118,6 +132,7 @@
                     </section>
                 </section>
 
+                <!-- Video: QR-kode der linker til en videogennemgang. target="_blank" åbner i ny fane -->
                 <section id="video-sektion" class="video-sektion" aria-labelledby="video-titel">
                     <h2 id="video-titel">Video gennemgang</h2>
                     <a id="video-link" href="#" target="_blank" rel="noopener">
@@ -126,11 +141,13 @@
                 </section>
             </article>
 
+            <!-- Fejlbesked: vises kun hvis spillet i URL'en ikke findes -->
             <p id="ikke-fundet" class="ikke-fundet" hidden>
                 Vi kunne ikke finde det spil. <a href="spiloversigt.html">Gå til spiloversigten</a>.
             </p>
         </main>
 
+        <!-- Footer: sociale medier, adresse, åbningstider og kontakt -->
         <footer class="site-footer">
             <img src="../ikoner/terninge_design.svg" alt="" class="footer-divider">
 
@@ -141,6 +158,7 @@
 
             <section class="footer-kolonne">
                 <h2>
+                    <!-- Lokations-ikon -->
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                         <circle cx="12" cy="10" r="3" />
@@ -155,6 +173,7 @@
 
             <section class="footer-kolonne">
                 <h2>
+                    <!-- Ur-ikon -->
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="12" cy="12" r="10" />
                         <polyline points="12 6 12 12 16 14" />
@@ -169,6 +188,7 @@
 
             <section class="footer-kolonne">
                 <h2>
+                    <!-- Telefon-ikon -->
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                     </svg>
@@ -184,6 +204,8 @@
         </footer>
     </div>
 
+    <!-- Scripts indlæses nederst, så HTML'en er klar først.
+         data.js og spildetaljer.js har spillenes data, kort.js laver kort, og spil.js fylder siden ud -->
     <script src="../js/data.js"></script>
     <script src="../js/spildetaljer.js"></script>
     <script src="../js/kort.js"></script>

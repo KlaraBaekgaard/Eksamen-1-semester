@@ -8,14 +8,18 @@
     <link rel="icon" type="image/svg+xml" href="../favicon/ny_favicon.svg">
     <title>Spilhjørnet – Spiloversigt</title>
 
+    <!-- Henter skrifttyperne Jomhuria og Josefin Sans fra Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jomhuria&family=Josefin+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Fælles styling for hele sitet -->
     <link rel="stylesheet" href="../css/style.css">
 </head>
 
 <body>
     <div class="container">
+        <!-- Header: logoet er sidens h1 og linker til forsiden -->
         <header class="site-header">
             <h1 class="side-logo">
                 <a href="index.html">
@@ -26,12 +30,15 @@
         </header>
 
         <main>
+            <!-- Søgelinje: søgefelt, sorterings-dropdown og knap der åbner filterpanelet -->
             <search class="search-container">
+                <!-- <label> rundt om feltet gør at hele "pillen" er klikbar -->
                 <label class="search-pille" for="search-input">
                     <img src="../ikoner/search_knap.svg" alt="">
                     <input type="search" id="search-input" placeholder="Søg efter spil" aria-label="Søg efter spil"
                         class="search-input">
                 </label>
+                <!-- Sortering: value bruges i JS til at vide hvordan spillene skal sorteres -->
                 <select id="predefined-search" class="predefined-select" aria-label="Sorter spil">
                     <option value="">Sorter efter</option>
                     <option value="populaere">Mest populære</option>
@@ -39,6 +46,7 @@
                     <option value="minutter-faldende">Spilletid: Høj til lav</option>
                     <option value="alfabetisk">Alfabetisk (A-Å)</option>
                 </select>
+                <!-- Filter-knap: aria-expanded skifter til "true" når panelet er åbent -->
                 <button type="button" id="filter-toggle" class="filter-button" aria-expanded="false"
                     aria-controls="filter-panel">
                     <img src="../ikoner/filter_knap.svg" alt="">
@@ -46,15 +54,19 @@
                 </button>
             </search>
 
+            <!-- Filterpanel der glider ind fra siden -->
             <aside id="filter-panel" class="filter-panel" aria-label="Filtrer spil">
                 <header class="filter-header">
                     <h2>Filtrer Produkter</h2>
+                    <!-- &times; er tegnet × (luk-kryds) -->
                     <button type="button" id="close-filter" class="close-button"
                         aria-label="Luk filtrering">&times;</button>
                 </header>
 
                 <form id="filter-form" class="filter-form">
                     <div class="filter-content">
+                        <!-- Hver <fieldset> er en filtergruppe, og <legend> er gruppens overskrift.
+                             name samler checkboksene i grupper, value er det JS filtrerer på -->
                         <fieldset class="filter-group">
                             <legend class="filter-label">Kategori</legend>
                             <ul class="option-list">
@@ -66,7 +78,7 @@
                             </ul>
                         </fieldset>
 
-                        
+                        <!-- Spilletid: value er den øvre grænse i minutter for hvert interval -->
                         <fieldset class="filter-group">
                             <legend class="filter-label">Spilletid</legend>
                             <ul class="option-list">
@@ -92,6 +104,7 @@
                         </fieldset>
                     </div>
 
+                    <!-- type="reset" fjerner alle flueben, type="submit" anvender filtrene -->
                     <footer class="filter-footer">
                         <button type="reset" class="reset-button">Nulstil</button>
                         <button type="submit" id="apply-filters" class="apply-button">Vis Produkter</button>
@@ -99,12 +112,14 @@
                 </form>
             </aside>
 
+            <!-- Tom liste: JS fylder den med et spilkort for hvert spil der passer til søgning og filtre -->
             <ul id="products-container" class="products-container kort-liste"></ul>
 
             <button type="button" class="reserver-knap">Reserver bord</button>
         </main>
 
 
+        <!-- Footer: sociale medier, adresse, åbningstider og kontakt -->
         <footer class="site-footer">
             <img src="../ikoner/terninge_design.svg" alt="" class="footer-divider">
 
@@ -115,6 +130,7 @@
 
             <section class="footer-kolonne">
                 <h2>
+                    <!-- Lokations-ikon -->
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                         <circle cx="12" cy="10" r="3"/>
@@ -129,6 +145,7 @@
 
             <section class="footer-kolonne">
                 <h2>
+                    <!-- Ur-ikon -->
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="12" cy="12" r="10"/>
                         <polyline points="12 6 12 12 16 14"/>
@@ -143,6 +160,7 @@
 
             <section class="footer-kolonne">
                 <h2>
+                    <!-- Telefon-ikon -->
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                     </svg>
@@ -158,9 +176,10 @@
         </footer>
     </div>
 
-    
+    <!-- Mørkt lag bag filterpanelet, når det er åbent (klik på det lukker panelet) -->
     <div id="overlay" class="overlay" aria-hidden="true"></div>
 
+    <!-- Scripts: data.js (spillene) → kort.js (laver kort) → scriptui.js (åbn/luk panel) → scriptfiltrering.js (søgning, filtre, sortering) -->
     <script src="../js/data.js"></script>
     <script src="../js/kort.js"></script>
     <script src="../js/scriptui.js"></script>
