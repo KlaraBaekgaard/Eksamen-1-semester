@@ -106,15 +106,6 @@ button {
     padding: 10px 0;
 }
 
-.logo {
-    width: 80px;
-    height: auto;
-    justify-self: start;
-}
-
-.logo-link {
-    justify-self: start;
-}
 
 /* clamp(min, ønsket, maks) – skriftstørrelsen tilpasser sig skærmbredden */
 .site-header h1 {
@@ -571,16 +562,6 @@ button {
     color: var(--undertitel_blå);
 }
 
-.favorit-knap svg {
-    width: 28px;
-    height: 28px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
 
 /* Hjertet tegnes med en "mask": SVG'en bruges som form, og background-color giver farven */
 .hjerte {
@@ -611,39 +592,7 @@ button {
     transform: scale(1.15);
 }
 
-.product-image {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    background-color: var(--hvid);
-}
 
-
-
-.product-meta {
-    list-style: none;
-    font-family: var(--font-tekst);
-    font-size: 1.2rem;
-    font-weight: normal;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
-}
-
-.product-category {
-    font-size: 1.2rem;
-    color: var(--dark-gray);
-    background-color: var(--light-gray);
-    padding: 6px 20px;
-    border-radius: 20px;
-}
-
-.product-rating {
-    color: var(--moerkeblaa);
-    font-size: 1rem;
-    margin-bottom: 15px;
-}
 
 /* ===== Footer ===== */
 /* Kolonnerne fordeles med lige meget luft og hopper ned på ny linje, når der ikke er plads */
@@ -752,80 +701,6 @@ button {
 }
 
 
-/* ===== Dialog (pop-up vindue) ===== */
-dialog {
-    margin: auto;
-    border: none;
-    border-radius: 10px;
-    box-shadow: var(--shadow);
-    padding: 0;
-    max-width: 450px;
-    width: 90%;
-}
-
-/* ::backdrop er det mørke lag bag dialogen */
-dialog::backdrop {
-    background: rgba(0, 42, 66, 0.5);
-}
-
-.dialog-content {
-    padding: 1.2rem;
-    color: var(--spilnavn);
-    font-size: 1.2rem;
-    font-family: var(--font-tekst);
-    font-weight: 600;
-    letter-spacing: 2px;
-}
-
-.dialog-content h2 {
-    font-size: 3rem;
-    color: var(--spilhjørnet);
-    font-family: var(--font-titel);
-    font-weight: normal;
-    letter-spacing: 4px;
-    line-height: 1.2;
-}
-
-.dialog-content p {
-    font-size: 1.2rem;
-    letter-spacing: 2px;
-    font-weight: 500;
-    margin-bottom: 20px;
-    font-family: var(--font-tekst);
-    color: var(--sort);
-}
-
-#dialog-image {
-    display: block;
-    margin: 0 auto 20px;
-    width: 50%;
-    height: auto;
-    border-radius: 12px;
-}
-
-.dialog-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.5rem;
-    margin-top: 1rem;
-}
-
-#dialog-close {
-    background-color: var(--searchbar);
-    color: var(--spilnavn);
-    border-radius: 10px;
-    padding: 10px 20px;
-    border: none;
-    cursor: pointer;
-    font-family: var(--font-tekst);
-    font-size: 1.2rem;
-    transition: var(--transition);
-}
-
-#dialog-close:hover {
-    background-color: var(--sekundærsearchbar);
-    color: var(--hvid);
-}
 
 /* Responsive design */
 /* På tablet og mobil fylder filterpanelet hele skærmens bredde */
@@ -918,13 +793,6 @@ dialog::backdrop {
 .side-logo img {
     display: block;
     width: min(80%, 320px);
-    height: auto;
-}
-
-.hero-titel img {
-    display: block;
-    margin: 0 auto;
-    width: clamp(240px, 70vw, 440px);
     height: auto;
 }
 

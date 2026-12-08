@@ -30,14 +30,7 @@ function skiftFavorit(id) {
 
 
 
-// Laver stjerner som HTML. role="img" og aria-label gør at skærmlæsere læser "Vurdering: 4 ud af 5"
-function lavStjerner(rating) {
-    const stjerner = "★".repeat(rating) + "☆".repeat(5 - rating);
-    return `<span role="img" aria-label="Vurdering: ${rating} ud af 5">${stjerner}</span>`;
-}
-
-
-// Laver HTML'en til ét spilkort. ${...} sætter spillets data ind i teksten
+// Laver HTML'en til ét spilkort. ${...} sætter spillets data ind i teksten (template literal)
 function lavKort(product) {
     const erFavorit = hentListe("favoritter").includes(product.id);
     const antalSpillere = product.spillere.replace(" per.", "");   // "2-6 per." → "2-6"
@@ -72,7 +65,7 @@ function lavKort(product) {
 }
 
 
-// Viser en liste af spil som kort i en container
+// Viser en liste af spil som kort i en container (fx en <ul>).
 // Er listen tom, vises tomTekst i stedet
 function visKort(container, liste, tomTekst) {
     if (liste.length === 0) {
@@ -101,3 +94,4 @@ document.addEventListener("click", (e) => {
         document.dispatchEvent(new CustomEvent("favoritterAendret"));
     }
 });
+

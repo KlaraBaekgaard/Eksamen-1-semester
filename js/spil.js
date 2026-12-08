@@ -26,7 +26,6 @@ const reglerListe = document.getElementById("regler-liste");
 const ideerSektion = document.getElementById("ideer-sektion");
 const ideerTitel = document.getElementById("ideer-titel");
 const ideerListe = document.getElementById("ideer-liste");
-const videoSektion = document.getElementById("video-sektion");
 const videoLink = document.getElementById("video-link");
 const videoQr = document.getElementById("video-qr");
 
