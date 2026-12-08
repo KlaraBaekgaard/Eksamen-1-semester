@@ -1,5 +1,5 @@
 // -------------- Alle spillene i caféen -----------------
-// Et array (en liste) med ét objekt pr. spil. Alle de andre JS-filer henter spillene herfra.
+// Et array (en liste) med ét objekt pr. spil. Alle de andre JS-filer henter spillene herfra
 
 const products = [
     {
