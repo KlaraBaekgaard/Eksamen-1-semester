@@ -1,12 +1,15 @@
+/* ===== Topbar: tilbage-pil, søgefelt, hjerte og menu ===== */
 .fav-topbar {
     display: flex;
     align-items: center;
     gap: 12px;
     max-width: 720px;
-    margin: 0 auto;
+    margin: 0 auto;     /* centrerer topbaren */
     padding: 12px 16px;
 }
 
+/* Tilbage-pil, hjerte og menuknap får samme størrelse (40x40).
+   flex: none gør at de ikke krymper, når søgefeltet fylder */
 .fav-tilbage,
 .fav-hjerte,
 .menu summary {
@@ -19,6 +22,7 @@
     color: var(--sort);
 }
 
+/* Pilen tegnes kun med streg (stroke) i samme farve som teksten (currentColor) */
 .fav-tilbage svg {
     width: 28px;
     height: 28px;
@@ -29,11 +33,13 @@
     stroke-linejoin: round;
 }
 
+/* Søgefeltet fylder al den plads, der er tilbage i topbaren */
 .fav-soeg {
     flex: 1;
     min-width: 0;
 }
 
+/* Formularen er rund med lup og tekstfelt på én linje */
 .fav-soeg form {
     display: flex;
     align-items: center;
@@ -43,11 +49,13 @@
     border-radius: 999px;
 }
 
+/* Hele cirklen får en ramme, når man skriver i feltet */
 .fav-soeg form:focus-within {
     outline: 2px solid var(--spilhjørnet);
     outline-offset: 2px;
 }
 
+/* Lupknappen: fjerner knappens standard-udseende */
 .fav-soeg button {
     display: flex;
     padding: 0;
@@ -61,6 +69,7 @@
     height: 18px;
 }
 
+/* Tekstfeltet er gjort usynligt, så kun cirklen omkring det ses */
 .fav-soeg input {
     flex: 1;
     min-width: 0;
@@ -74,6 +83,8 @@
     color: var(--spilnavn);
 }
 
+/* Hjertet tegnes med en "mask": SVG'en bruges som form, og background-color bestemmer farven.
+   Det udfyldte hjerte viser, at man er på favoritsiden */
 .fav-hjerte::before {
     content: "";
     width: 34px;
@@ -89,6 +100,7 @@
     mask-repeat: no-repeat;
 }
 
+/* Fjerner den lille trekant, som <summary> har som standard */
 .menu summary {
     list-style: none;
     cursor: pointer;
@@ -98,6 +110,7 @@
     display: none;
 }
 
+/* ===== Sidens overskrift ===== */
 .fav-titel {
     max-width: 720px;
     margin: 16px auto 8px;
@@ -109,6 +122,7 @@
     color: var(--sort);
 }
 
+/* Indholdet holdes samlet i midten af skærmen, maks. 720px bredt */
 main {
     max-width: 720px;
     margin: 0 auto 40px;

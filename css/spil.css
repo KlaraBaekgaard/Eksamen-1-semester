@@ -1,7 +1,9 @@
+/* Sørger for at alt med attributten hidden altid er skjult – også selvom andre regler siger display: flex */
 [hidden] {
     display: none !important;
 }
 
+/* ===== Topbar: tilbage-pil, hjerte og menu ===== */
 .spil-topbar {
     display: flex;
     align-items: center;
@@ -15,10 +17,13 @@
     color: var(--sort);
 }
 
+/* margin-right: auto skubber hjerte og menu helt over i højre side */
 .spil-topbar .tilbage {
     margin-right: auto;
 }
 
+/* Pilen tegnes kun med streg (stroke), ikke udfyldt (fill: none).
+   currentColor betyder at stregen får samme farve som teksten */
 .tilbage svg {
     width: 28px;
     height: 28px;
@@ -29,10 +34,12 @@
     stroke-linejoin: round;
 }
 
+/* ===== Burgermenu ===== */
 .menu {
     position: relative;
 }
 
+/* Fjerner den lille trekant, som <summary> har som standard */
 .menu summary {
     list-style: none;
     cursor: pointer;
@@ -45,6 +52,7 @@
     display: none;
 }
 
+/* Menuen lægger sig ovenpå siden lige under knappen */
 .menu nav {
     position: absolute;
     right: 0;
@@ -74,6 +82,7 @@
     background-color: var(--lyseblaa);
 }
 
+/* ===== Selve spil-indholdet ===== */
 .spil {
     max-width: 640px;
     margin: 0 auto;
@@ -81,6 +90,7 @@
     color: var(--sort);
 }
 
+/* aspect-ratio: 1 gør billedet kvadratisk */
 .spil-billede {
     display: block;
     width: min(70%, 280px);
@@ -100,6 +110,8 @@
     margin: 16px 0;
 }
 
+/* ===== Tags (kategori, spillere, tid, BGG, sværhed) ===== */
+/* Står på én række, som kan scrolles sidelæns på små skærme */
 .spil-tags {
     list-style: none;
     display: flex;
@@ -131,15 +143,19 @@
     fill: currentColor;
 }
 
+/* Gør første bogstav i kategorien stort (fx "brætspil" → "Brætspil") */
 #tag-kategori {
     text-transform: capitalize;
 }
 
+/* Sværhedsgrad vist som tre søjler. JS sætter data-niveau, og de søjler over niveauet bliver svage.
+   Niveau 1: søjle 2 og 3 er svage. Niveau 2: kun søjle 3 er svag */
 #tag-svaerhed[data-niveau="1"] rect:nth-child(n + 2),
 #tag-svaerhed[data-niveau="2"] rect:nth-child(n + 3) {
     opacity: 0.3;
 }
 
+/* ===== Min rating ===== */
 .min-rating {
     display: flex;
     align-items: center;
@@ -149,6 +165,7 @@
     letter-spacing: 1px;
 }
 
+/* Stjerne-knapperne: ingen baggrund eller kant, kun den orange stjerne */
 .stjerne-knap {
     padding: 0 1px;
     background: none;
@@ -159,6 +176,7 @@
     cursor: pointer;
 }
 
+/* Pil-knappen til vennernes ratings. margin-left: auto skubber den helt til højre */
 .chevron {
     margin-left: auto;
     display: flex;
@@ -180,10 +198,12 @@
     transition: var(--transition);
 }
 
+/* Når listen er lukket (aria-expanded="false"), vendes pilen på hovedet */
 .chevron[aria-expanded="false"] svg {
     transform: rotate(180deg);
 }
 
+/* ===== Vennernes ratings ===== */
 .venner {
     margin: 12px 8px 20px;
     padding: 16px 20px;
@@ -204,6 +224,7 @@
     list-style: none;
 }
 
+/* Navn og stjerner står på samme linje */
 .venner li {
     display: flex;
     align-items: center;
@@ -218,6 +239,7 @@
     color: #f39c12;
 }
 
+/* ===== Boks med beskrivelse, forberedelse, regler og ideer ===== */
 .regler-boks {
     margin: 32px 4px 24px;
     padding: 20px 22px;
@@ -225,6 +247,7 @@
     border-radius: 36px;
 }
 
+/* "section + section" = en sektion der kommer lige efter en anden sektion får luft over sig */
 .regler-boks section + section {
     margin-top: 16px;
 }
@@ -237,6 +260,7 @@
     margin-bottom: 8px;
 }
 
+/* Punktopstilling med prikker (disc) */
 .regler-boks ul {
     list-style: disc;
     padding-left: 24px;
@@ -250,6 +274,7 @@
     margin-bottom: 4px;
 }
 
+/* ===== Video-sektion: overskrift til venstre, QR-kode til højre ===== */
 .video-sektion {
     display: flex;
     align-items: center;
@@ -269,6 +294,7 @@
     height: 80px;
 }
 
+/* Fejlbeskeden når spillet ikke findes */
 .ikke-fundet {
     padding: 60px 0;
     font-family: var(--font-tekst);
@@ -276,12 +302,14 @@
     text-align: center;
 }
 
+/* Lister inde i lister (underpunkter) får ingen prikker og lidt mindre indrykning */
 .regler-boks li ul {
     list-style: none;
     padding-left: 16px;
     margin-top: 4px;
 }
 
+/* Tilbage-pil, hjerte og menuknap får alle samme størrelse (40x40) og er centreret */
 .tilbage,
 .spil-topbar .favorit-knap,
 .menu summary {
@@ -295,6 +323,7 @@
     padding: 0;
 }
 
+/* Burgerikonet (tre streger) tegnes som streger */
 .menu summary svg {
     width: 28px;
     height: 28px;
@@ -305,6 +334,7 @@
 }
 
 
+/* Auto-margin på første og sidste tag centrerer rækken, når der er plads nok */
 .spil-tags li:first-child {
     margin-left: auto;
 }

@@ -6,9 +6,10 @@
 }
 
 
+/* ===== Søgefelt formet som en cirkel ===== */
 .soeg-pille {
     grid-column: 2;
-    display: flex;
+    display: flex;            /* lupknap og tekstfelt står på én linje */
     align-items: center;
     gap: 10px;
     padding: 8px 16px;
@@ -17,11 +18,13 @@
 }
 
 
+/* :focus-within = når noget inde i cirklen har fokus (fx tekstfeltet), får hele cirklen en ramme */
 .soeg-pille:focus-within {
     outline: 2px solid var(--spilhjørnet);
     outline-offset: 2px;
 }
 
+/* Lupknappen: fjerner knappens standard-baggrund og -kant */
 .soeg-knap {
     display: flex;
     background: none;
@@ -34,12 +37,13 @@
     height: 18px;
 }
 
+/* Tekstfeltet fylder resten af cirklen og er gjort usynligt, så kun cirklen ses */
 .soeg-felt {
     flex: 1;
     min-width: 0;
     background: none;
     border: none;
-    outline: none; 
+    outline: none;
     font-family: var(--font-kort);
     font-size: 0.9rem;
     color: var(--spilnavn);
@@ -51,12 +55,14 @@
 }
 
 
+/* ===== Burgermenu ===== */
 .menu {
     grid-column: 3;
     justify-self: end;
-    position: relative;
+    position: relative;   /* så menuen (nav) kan placeres i forhold til knappen */
 }
 
+/* Fjerner den lille trekant, som <summary> har som standard */
 .menu summary {
     list-style: none;
     cursor: pointer;
@@ -65,10 +71,12 @@
     color: var(--spilhjørnet);
 }
 
+/* Samme som ovenfor, men til Safari/Chrome */
 .menu summary::-webkit-details-marker {
-    display: none; 
+    display: none;
 }
 
+/* Selve menuen lægger sig ovenpå siden lige under knappen */
 .menu nav {
     position: absolute;
     right: 0;
@@ -99,6 +107,7 @@
 }
 
 
+/* ===== Sektioner (favoritter, anbefalet, sidst spillet, åbningstider) ===== */
 .sektion {
     margin-top: 24px;
 }
@@ -115,21 +124,24 @@
 }
 
 
+/* ===== Karrusel: vandret række af kort man kan scrolle sidelæns i ===== */
 .karrusel {
     display: flex;
     gap: 16px;
-    overflow-x: auto;                 
-    scroll-snap-type: x mandatory;    
-    padding: var(--billede-udstik) 4px 24px; 
+    overflow-x: auto;                 /* gør det muligt at scrolle vandret */
+    scroll-snap-type: x mandatory;    /* kortene "klikker" på plads, når man stopper med at scrolle */
+    padding: var(--billede-udstik) 4px 24px; /* plads i toppen til billedet, der stikker op over kortet */
     scrollbar-width: thin;
 }
 
 
+/* Hvert kort er 220px bredt og må ikke vokse eller krympe */
 .karrusel > li {
-    flex: 0 0 220px;                  
+    flex: 0 0 220px;
     scroll-snap-align: start;
 }
 
+/* Besked der vises, hvis en karrusel er tom */
 .karrusel > .no-products {
     flex: 1 0 100%;
     padding: 30px 0;
@@ -138,38 +150,42 @@
 }
 
 
+/* ===== Events: billedrække der kører automatisk ===== */
 .events {
     margin-top: 24px;
-    overflow: hidden; 
+    overflow: hidden;   /* skjuler de billeder, der er uden for skærmen */
 }
 
 .foto-raekke {
     list-style: none;
     display: flex;
-    width: max-content;                          
+    width: max-content;                          /* rækken er lige så bred som alle billederne tilsammen */
     margin-bottom: 20px;
-    animation: foto-loop 40s linear infinite;    
+    animation: foto-loop 40s linear infinite;    /* kører animationen nedenfor i ring for evigt */
 }
 
 .foto-raekke li {
-    flex: none;                              
-    width: clamp(180px, 40vw, 320px);            
-    padding-right: 8px;                          
+    flex: none;
+    width: clamp(180px, 40vw, 320px);   /* bredden tilpasser sig skærmen, men min. 180px og maks. 320px */
+    padding-right: 8px;
 }
 
 .foto-raekke img {
     display: block;
     width: 100%;
     aspect-ratio: 4 / 5;
-    object-fit: cover; 
+    object-fit: cover;
 }
 
 
+/* Animationen stopper, når musen holdes over billederne */
 .events:hover .foto-raekke {
     animation-play-state: paused;
 }
 
 
+/* Flytter rækken halvvejs til venstre. Fordi billederne står der to gange,
+   ser det ud som om rækken fortsætter uden hul, når den starter forfra */
 @keyframes foto-loop {
     from {
         transform: translateX(0);
@@ -180,6 +196,7 @@
 }
 
 
+/* Brugere, der har slået animationer fra i deres system, får ingen animation – i stedet kan de scrolle selv */
 @media (prefers-reduced-motion: reduce) {
     .events {
         overflow-x: auto;
@@ -191,10 +208,11 @@
 }
 
 
+/* ===== Store knapper (fx "Se kommende events") ===== */
 .knap {
     display: block;
-    width: fit-content;
-    margin: 0 auto 40px;
+    width: fit-content;     /* knappen er kun så bred som teksten */
+    margin: 0 auto 40px;    /* auto til højre og venstre centrerer knappen */
     padding: 12px 36px;
     background-color: var(--filtreringsknap_bg);
     color: var(--spilhjørnet);
@@ -205,20 +223,23 @@
     transition: var(--transition);
 }
 
+/* Knappen løfter sig en smule ved hover */
 .knap:hover {
     background-color: var(--lyseblaa);
     transform: translateY(-1px);
 }
 
 
+/* ===== Åbningstider ===== */
 .aabningstider {
-    padding-top: 8px; 
+    padding-top: 8px;
 }
 
 .aabningstider > li {
     flex-basis: 150px;
 }
 
+/* Ét kort pr. dag. Indholdet står under hinanden (flex-direction: column) og er centreret */
 .dag-kort {
     display: flex;
     flex-direction: column;
@@ -238,6 +259,7 @@
     font-weight: 700;
 }
 
+/* Lille "Reserver bord"-knap i hvert dag-kort */
 .knap-lille {
     margin-top: 8px;
     padding: 4px 14px;
@@ -250,19 +272,21 @@
 }
 
 
+/* ===== Tabbar: menuen der ligger fast i bunden af skærmen ===== */
 .tabbar {
-    position: fixed;
+    position: fixed;               /* bliver liggende, selvom man scroller */
     left: 50%;
     bottom: 16px;
-    transform: translateX(-50%);
+    transform: translateX(-50%);   /* sammen med left: 50% centrerer det menuen vandret */
     width: min(90%, 360px);
     background-color: var(--attributter);
     border: 1px solid var(--knapper);
     border-radius: 30px;
     box-shadow: 0 4px 20px rgba(0, 42, 66, 0.2);
-    z-index: 500;
+    z-index: 500;                  /* ligger øverst, ovenpå alt andet indhold */
 }
 
+/* Ikonerne fordeles med lige meget luft imellem */
 .tabbar ul {
     list-style: none;
     display: flex;
@@ -283,6 +307,7 @@
 }
 
 
+/* ===== Topbar: logo, profil og menu ===== */
 .topbar {
     display: flex;
     align-items: center;
@@ -292,6 +317,7 @@
     padding: 12px 20px;
 }
 
+/* margin-right: auto skubber profil og menu helt over i højre side */
 .topbar-logo {
     display: block;
     margin-right: auto;
@@ -303,6 +329,7 @@
     height: auto;
 }
 
+/* Profil-ikon og menuknap får samme størrelse (40x40) */
 .topbar-profil,
 .topbar .menu summary {
     display: flex;
@@ -312,10 +339,12 @@
     height: 40px;
 }
 
+/* Det almindelige profilbillede skjules ... */
 .topbar-profil img {
     display: none;
 }
 
+/* ... og tegnes i stedet med en "mask". Så kan ikonets farve styres med background-color */
 .topbar-profil::before {
     content: "";
     width: 30px;
@@ -341,6 +370,8 @@
     display: none;
 }
 
+/* ===== Hero ===== */
+/* object-fit: contain viser hele billedet uden at beskære det */
 .forside-billede {
     display: block;
     width: 100%;
@@ -350,6 +381,7 @@
     object-fit: contain;
 }
 
+/* Søgefeltet i hero'en er større og helt rund (999px) */
 .forside-hero .soeg-pille {
     width: min(86%, 300px);
     margin: 12px auto 20px;
@@ -358,6 +390,7 @@
     border-radius: 999px;
 }
 
+/* Kategori-knapperne står på én række, som kan scrolles sidelæns */
 .kategorier ul {
     list-style: none;
     display: flex;
@@ -366,6 +399,7 @@
     padding: 4px 20px 12px;
 }
 
+/* white-space: nowrap sørger for at teksten i en knap ikke deler sig over to linjer */
 .kategorier a {
     display: block;
     padding: 10px 18px;
@@ -384,6 +418,7 @@
     background-color: var(--knapper);
 }
 
+/* Auto-margin på første og sidste knap centrerer rækken, når der er plads nok */
 .kategorier li:first-child {
     margin-left: auto;
 }
@@ -392,6 +427,7 @@
     margin-right: auto;
 }
 
+/* Ekstra luft over og under terninge-stregerne på forsiden */
 body .dice-divider {
     margin-top: 48px;
     margin-bottom: 48px;
