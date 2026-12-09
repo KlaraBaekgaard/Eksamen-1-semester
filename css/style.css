@@ -569,11 +569,11 @@ button {
     width: 28px;
     height: 28px;
     background-color: currentColor;
-    -webkit-mask-image: url("../ikoner/nav_favoritter.svg");
+    -webkit-mask-image: url("../ikoner/Nav_favoritter.svg");
     -webkit-mask-position: center;
     -webkit-mask-size: contain;
     -webkit-mask-repeat: no-repeat;
-    mask-image: url("../ikoner/nav_favoritter.svg");
+    mask-image: url("../ikoner/Nav_favoritter.svg");
     mask-position: center;
     mask-size: contain;
     mask-repeat: no-repeat;
